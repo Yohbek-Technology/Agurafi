@@ -266,37 +266,34 @@ export function VideoShowcase({ items = videos }: { items?: Video[] } = {}) {
   }
 
   return (
-    <section id="work-in-action" className="relative py-20 lg:py-28 overflow-hidden border-t border-white/5">
-      {/* Dynamic Background Image & Subtle 3D Logo Watermark */}
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-        <Image
-          src="/images/showcase/workflow-pipeline-bg.jpg"
-          alt=""
-          fill
-          unoptimized
-          className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/80 to-[#04201c]" />
-        <div className="absolute inset-0 bg-radial-[circle_at_50%_50%] from-primary/10 via-transparent to-transparent" />
-        {/* Subtle Brand Logo Watermark */}
-        <div className="absolute -right-16 -bottom-10 size-96 opacity-[0.06] select-none pointer-events-none">
-          <Image
-            src="/images/branding/agurafi-3d-logo.png"
-            alt="Agurafi 3D Logo Watermark"
-            fill
-            unoptimized
-            className="object-contain"
-          />
-        </div>
-      </div>
+    <section
+      id="work-in-action"
+      className="relative py-20 lg:py-24 overflow-hidden"
+      style={{ background: "#021310" }}
+    >
+      {/* Subtle Ambient Glow & Dot Overlay */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-0 opacity-10"
+        style={{
+          backgroundImage: "radial-gradient(rgba(228,172,35,0.3) 1px, transparent 1px)",
+          backgroundSize: "36px 36px",
+          maskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%)",
+        }}
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[520px] rounded-full opacity-10 blur-[120px]"
+        style={{ background: "radial-gradient(circle, #e4ac23, transparent 70%)" }}
+      />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mx-auto mb-14 max-w-2xl text-center">
-          <h2 className="text-balance font-heading text-2xl sm:text-3xl lg:text-[36px] font-extrabold text-foreground">
+        <Reveal className="mx-auto mb-12 max-w-2xl text-center">
+          <h2 className="text-balance font-heading text-2xl sm:text-3xl lg:text-[38px] font-extrabold text-foreground">
             Our Work in <span className="text-gradient-gold">Action</span>
           </h2>
           <p className="mt-3 text-pretty text-sm sm:text-base leading-relaxed text-muted">
-            Behind the lens at real client shoots and live on social feeds. Authentic production by the Agurafi team.
+            Real client shoots and social productions by the Agurafi team.
           </p>
         </Reveal>
 

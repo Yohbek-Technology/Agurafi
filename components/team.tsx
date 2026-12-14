@@ -4,8 +4,8 @@ import { ArrowRight, Mail, MapPin } from "lucide-react"
 import { services } from "@/lib/data"
 import { Reveal } from "@/components/reveal"
 
-// 3 service thumbnails for the floating card composition
-const ctaServiceImages = services.slice(0, 3)
+// 5 service thumbnails for the floating card composition
+const ctaServiceImages = services.slice(0, 5)
 
 export function Team() {
   return (
@@ -83,19 +83,21 @@ export function Team() {
                 </div>
               </div>
 
-              {/* Right: small floating card composition using service thumbnails */}
-              <div className="relative hidden lg:flex items-center justify-center h-[280px]">
+              {/* Right: floating card composition using 5 service thumbnails */}
+              <div className="relative hidden lg:flex items-center justify-center h-[300px]">
                 {ctaServiceImages.map((service, i) => {
                   const positions = [
                     "top-0 left-0",
-                    "top-10 right-0",
-                    "bottom-0 left-14",
+                    "top-2 right-2",
+                    "top-24 left-1/2 -translate-x-1/2 z-10",
+                    "bottom-2 left-4",
+                    "bottom-0 right-4",
                   ]
-                  const rotations = ["-rotate-3", "rotate-4", "-rotate-1"]
+                  const rotations = ["-rotate-3", "rotate-4", "rotate-1", "rotate-2", "-rotate-3"]
                   return (
                     <div
                       key={service.id}
-                      className={`absolute ${positions[i]} ${rotations[i]} overflow-hidden rounded-xl border border-white/10 shadow-[0_8px_24px_rgba(0,0,0,0.4)] w-36 h-24`}
+                      className={`absolute ${positions[i]} ${rotations[i]} overflow-hidden rounded-xl border border-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.45)] w-36 h-24`}
                     >
                       <Image
                         src={service.imageSrc ?? "/images/services/branding.jpg"}

@@ -1,65 +1,58 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Compass, Target, Lightbulb, Users, CheckCircle2, ShieldCheck, Zap, Award, Briefcase } from "lucide-react"
+import { ArrowRight, Mail, MapPin, Share2 } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Reveal } from "@/components/reveal"
+import { WaveDivider } from "@/components/wave-divider"
 import { VideoShowcase } from "@/components/video-showcase"
 import { videos } from "@/data/videos"
-import { aboutHighlights, teamMembers } from "@/lib/data"
+import { aboutStats, services, teamMembers } from "@/lib/data"
 
 export const metadata: Metadata = {
   title: "About Us | AGURAFI Digital Marketing",
   description:
-    "Learn about Agurafi Digital Marketing—our mission, vision, core values, and the multidisciplinary team dedicated to scaling your brand.",
+    "Meet the team behind Agurafi Digital Marketing—creative strategists, designers, and developers helping brands grow.",
 }
 
-const aboutMetricCards = [
+const ctaServiceImages = services.slice(0, 5)
+
+const missionVision = [
   {
-    icon: Award,
-    value: "3+",
-    label: "Years of Experience",
-    detail: "Proven track record in brand growth",
+    label: "Our Mission",
+    title: "Make digital growth simple and measurable.",
+    description:
+      "We combine video storytelling, thoughtful design, and targeted campaigns so brands reach the right audience.",
   },
   {
-    icon: Users,
-    value: "10+",
-    label: "Specialists on Team",
-    detail: "Cross-functional creative & tech talent",
-  },
-  {
-    icon: Briefcase,
-    value: "60+",
-    label: "Industries Served",
-    detail: "Tailored strategies across diverse sectors",
+    label: "Our Vision",
+    title: "Raise the creative bar across East Africa.",
+    description:
+      "We pair international production quality with local market insight to build brands people trust.",
   },
 ]
 
 const coreValues = [
   {
-    icon: Target,
-    title: "Strategy-First Mindset",
-    description:
-      "We believe creative assets and ad campaigns must always serve tangible business objectives—never creative vanity for its own sake.",
+    num: "01",
+    title: "Purposeful Strategy",
+    description: "Every campaign starts with your real business goals.",
   },
   {
-    icon: Lightbulb,
-    title: "Creative Integrity",
-    description:
-      "From bespoke visual identities to high-retention video production, we hold our craft to the highest modern aesthetic standards.",
+    num: "02",
+    title: "Craft & Detail",
+    description: "Clean design and sharp video that earn instant trust.",
   },
   {
-    icon: Zap,
-    title: "Execution Velocity",
-    description:
-      "In digital markets, speed and agility matter. We move fast from discovery to launch, testing and refining in real-time.",
+    num: "03",
+    title: "Agile Delivery",
+    description: "Fast, focused execution from concept to launch.",
   },
   {
-    icon: ShieldCheck,
-    title: "Radical Transparency",
-    description:
-      "We operate with clear communication, honest reporting, and direct access to the specialists working on your brand.",
+    num: "04",
+    title: "Open Partnership",
+    description: "Clear communication and honest results, always.",
   },
 ]
 
@@ -67,475 +60,349 @@ export default function AboutPage() {
   return (
     <>
       <Header />
-      <main className="overflow-hidden pt-24 sm:pt-28 lg:pt-32">
-        {/* About Hero Section with Subtle Blurred Showcase Background */}
-        <section className="relative pb-16 pt-10 lg:pb-24 border-b border-white/5 overflow-hidden">
-          {/* Dynamic Showcase Background with Soft Blur */}
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <Image
-              src="/images/showcase/workflow-pipeline-bg.jpg"
-              alt="Agurafi Digital About Background"
-              fill
-              priority
-              unoptimized
-              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#021310] via-[#04201c]/90 to-[#021310]" />
-            <div className="absolute inset-0 bg-radial-[circle_at_50%_35%] from-primary/15 via-transparent to-transparent" />
-          </div>
-
-          {/* Ambient Glows */}
+      <main className="overflow-hidden">
+        {/* 1. About Hero Section — Clean, Comfortable Editorial Layout */}
+        <section
+          className="relative isolate overflow-hidden pb-24 pt-28 sm:pt-32 lg:pb-28 lg:pt-36"
+          style={{ background: "#04201c" }}
+        >
           <div
-            className="pointer-events-none absolute left-1/2 top-0 -z-10 size-[650px] -translate-x-1/2 rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(228,172,35,0.18), transparent 65%)" }}
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[460px] w-[580px] -translate-x-1/2 rounded-full opacity-10 blur-[120px]"
+            style={{ background: "radial-gradient(circle, #e4ac23, transparent 70%)" }}
           />
           <div
-            className="pointer-events-none absolute right-10 bottom-0 -z-10 size-[450px] rounded-full"
-            style={{ background: "radial-gradient(circle, rgba(16,185,129,0.12), transparent 70%)" }}
+            aria-hidden="true"
+            className="pointer-events-none absolute -right-36 top-20 -z-10 size-[28rem] rounded-full border border-white/[0.035] sm:size-[36rem]"
           />
 
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Reveal className="mx-auto max-w-3xl text-center">
-              <h1 className="text-balance font-heading text-2xl sm:text-3xl lg:text-[40px] font-extrabold leading-tight">
-                Empowering Brands Through <span className="text-gradient-gold">Creative Strategy &amp; Technology</span>
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <Reveal className="mx-auto max-w-2xl text-center">
+              <span className="mb-3 block text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                Who We Are
+              </span>
+              <h1 className="font-heading text-3xl font-extrabold leading-[1.1] text-foreground text-balance sm:text-4xl lg:text-[46px]">
+                Creative minds &amp;{" "}
+                <span className="text-gradient-gold">digital builders.</span>
               </h1>
-              <p className="mt-4 text-pretty text-sm sm:text-base leading-relaxed text-muted">
-                Agurafi is a modern digital marketing and development agency based in Addis Ababa. We partner with
-                ambitious businesses to build memorable brand identities, launch high-performing ad campaigns, and
-                engineer custom digital platforms that accelerate growth.
+              <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+                Based in Addis Ababa, Agurafi brings together strategy, visual production, and engineering to help modern businesses stand out.
               </p>
+
+              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+                <Link
+                  href="/contact"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-br from-primary to-[#c68c12] px-6 text-[13px] font-semibold text-primary-foreground shadow-[0_8px_24px_rgba(228,172,35,0.28)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(228,172,35,0.38)]"
+                >
+                  Work With Us
+                  <ArrowRight className="size-4" />
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.03] px-6 text-[13px] font-semibold text-foreground transition hover:border-primary/50 hover:bg-primary/10"
+                >
+                  Explore Services
+                </Link>
+              </div>
             </Reveal>
 
-            {/* Key Agency Statistics - Refined, Proportional Metric Cards */}
-            <Reveal delay={150} className="mt-10 sm:mt-12">
-              <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-3 sm:gap-4 max-w-4xl mx-auto">
-                {aboutMetricCards.map((stat) => (
+            {/* Compact 3-stat strip */}
+            <Reveal delay={100} className="mx-auto mt-12 max-w-4xl">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                {aboutStats.map((stat) => (
                   <div
                     key={stat.label}
-                    className="group relative flex items-center gap-3.5 rounded-2xl border border-white/10 bg-gradient-to-b from-surface/80 to-[#04201c]/90 p-4 sm:p-5 backdrop-blur-md shadow-lg transition-all duration-300 hover:border-primary/40 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(0,0,0,0.35)]"
+                    className="flex items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-4 backdrop-blur-sm transition-colors hover:border-primary/30"
                   >
-                    <div className="flex size-11 shrink-0 items-center justify-center rounded-xl border border-primary/25 bg-primary/10 text-accent transition-transform duration-300 group-hover:scale-105">
-                      <stat.icon className="size-5" />
-                    </div>
-                    <div>
-                      <div className="flex items-baseline gap-1">
-                        <span className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-accent">
-                          {stat.value}
-                        </span>
-                      </div>
-                      <p className="text-xs sm:text-sm font-semibold text-foreground/95 leading-tight">
-                        {stat.label}
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-muted">
-                        {stat.detail}
-                      </p>
-                    </div>
+                    <span className="text-xs font-medium uppercase tracking-wider text-muted">
+                      {stat.label}
+                    </span>
+                    <span className="font-heading text-2xl font-extrabold text-primary tabular-nums">
+                      {stat.value}
+                    </span>
                   </div>
                 ))}
               </div>
             </Reveal>
           </div>
+
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 sm:h-24">
+            <svg viewBox="0 0 1440 150" preserveAspectRatio="none" className="h-full w-full">
+              <path
+                d="M0 44C300 112 590 135 880 105C1110 81 1290 43 1440 50V150H0V44Z"
+                fill="#0b302a"
+              />
+              <path
+                d="M0 78C315 137 600 151 905 124C1130 104 1308 71 1440 76V150H0V78Z"
+                fill="#0a352f"
+              />
+            </svg>
+          </div>
         </section>
 
-        {/* Mission & Vision Section - Dynamic, Visually Compelling & Editorial */}
-        <section className="relative py-14 lg:py-20 overflow-hidden border-t border-white/5">
-          {/* Dynamic Background Image & Alternative Strategic Compass Watermark */}
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <Image
-              src="/images/showcase/workflow-pipeline-bg.jpg"
-              alt=""
-              fill
-              unoptimized
-              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/80 to-[#04201c]" />
-            <div className="absolute inset-0 bg-radial-[circle_at_50%_50%] from-primary/10 via-transparent to-transparent" />
-            {/* Alternative Watermark: Strategic Compass & Horizon Orbit */}
-            <div className="absolute -left-12 -bottom-12 w-80 h-80 opacity-[0.06] select-none pointer-events-none text-primary">
-              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" className="w-full h-full">
-                <circle cx="100" cy="100" r="85" strokeWidth="1" strokeDasharray="4 4" />
-                <circle cx="100" cy="100" r="65" strokeWidth="1.5" />
-                <circle cx="100" cy="100" r="45" strokeWidth="0.75" />
-                <path d="M 100,5 L 100,195 M 5,100 L 195,100" strokeWidth="0.75" />
-                <polygon points="100,20 115,85 180,100 115,115 100,180 85,115 20,100 85,85" strokeWidth="1" />
-              </svg>
-            </div>
-          </div>
-
+        {/* 2. Mission & Vision */}
+        <section
+          className="relative overflow-hidden pb-24 pt-12 sm:pb-28 sm:pt-14 lg:pb-32"
+          style={{ background: "#0a352f" }}
+        >
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-8 lg:grid-cols-2 lg:gap-10 items-stretch">
-              {/* Mission Card with Brand Identity Element */}
-              <Reveal>
-                <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#062923] via-[#041c18] to-black/80 p-7 sm:p-9 backdrop-blur-md shadow-2xl transition-all duration-300 hover:border-primary/50 hover:shadow-[0_20px_45px_rgba(0,0,0,0.45)]">
-                  {/* Subtle Brand Background Accent */}
-                  <div className="pointer-events-none absolute -right-16 -top-16 size-64 rounded-full bg-primary/10 blur-3xl transition-opacity group-hover:opacity-100 opacity-60" />
+            <Reveal className="mb-10 max-w-2xl">
+              <span className="mb-3 block text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                Our Direction
+              </span>
+              <h2 className="font-heading text-2xl font-extrabold leading-tight text-foreground sm:text-3xl lg:text-[38px] text-balance">
+                Why we do what{" "}
+                <span className="text-gradient-gold">we do.</span>
+              </h2>
+            </Reveal>
 
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="flex size-12 items-center justify-center rounded-xl border border-primary/30 bg-primary/15 text-accent shadow-inner">
-                        <Target className="size-6" />
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+              {missionVision.map((item, index) => (
+                <Reveal key={item.label} delay={index * 80} className="h-full">
+                  <div className="flex h-full flex-col justify-between rounded-2xl border border-white/10 bg-[#0b3832]/90 p-8 shadow-lg transition-colors duration-200 hover:border-primary/40 sm:p-10">
+                    <div>
+                      <div className="mb-5 flex items-center gap-3">
+                        <span className="h-0.5 w-6 rounded-full bg-primary" />
+                        <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                          {item.label}
+                        </span>
                       </div>
-                      <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-accent">
-                        Our Mission
-                      </span>
-                    </div>
-
-                    <h2 className="font-heading text-2xl font-extrabold sm:text-3xl text-foreground leading-snug">
-                      Turning Brand Potential Into <span className="text-gradient-gold">Predictable Market Dominance</span>
-                    </h2>
-
-                    <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted">
-                      Our mission is to eliminate marketing guesswork for ambitious Ethiopian and regional enterprises.
-                      We engineer full-funnel digital systems that connect high-retention video storytelling, conversion design,
-                      and targeted paid acquisition to drive quantifiable revenue growth.
-                    </p>
-                  </div>
-
-                  <div className="mt-8 border-t border-white/10 pt-6">
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                      <div className="rounded-xl border border-white/5 bg-white/[0.03] p-3.5">
-                        <span className="text-xs font-bold text-accent block">Data-Driven Strategy</span>
-                        <p className="text-[12px] text-muted mt-1">Every Birr invested mapped to measurable KPIs & conversion ROI.</p>
-                      </div>
-                      <div className="rounded-xl border border-white/5 bg-white/[0.03] p-3.5">
-                        <span className="text-xs font-bold text-accent block">Creative Excellence</span>
-                        <p className="text-[12px] text-muted mt-1">Cinema-grade production and bespoke visual identities that command authority.</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </Reveal>
-
-              {/* Vision Card with Real Team & Summit Presence Graphic */}
-              <Reveal delay={120}>
-                <div className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#062923] via-[#041c18] to-black/80 p-7 sm:p-9 backdrop-blur-md shadow-2xl transition-all duration-300 hover:border-primary/50 hover:shadow-[0_20px_45px_rgba(0,0,0,0.45)]">
-                  {/* Subtle Glow Accent */}
-                  <div className="pointer-events-none absolute -left-16 -bottom-16 size-64 rounded-full bg-primary/10 blur-3xl transition-opacity group-hover:opacity-100 opacity-60" />
-
-                  <div>
-                    <div className="flex items-center justify-between mb-6">
-                      <div className="flex size-12 items-center justify-center rounded-xl border border-primary/30 bg-primary/15 text-accent shadow-inner">
-                        <Compass className="size-6" />
-                      </div>
-                      <span className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-accent">
-                        Our Vision
-                      </span>
-                    </div>
-
-                    <h2 className="font-heading text-2xl font-extrabold sm:text-3xl text-foreground leading-snug">
-                      The Definitive <span className="text-gradient-gold">Digital Transformation Catalyst</span>
-                    </h2>
-
-                    <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted">
-                      We envision a thriving African digital ecosystem where high-growth brands command world-class
-                      digital presence. Agurafi bridges international-standard production with deep local audience
-                      insights, setting the benchmark for brand authority and technological performance.
-                    </p>
-                  </div>
-
-                    {/* Vision Studio & Strategic Presence Graphic */}
-                    <div className="mt-8 border-t border-white/10 pt-6">
-                      <div className="relative h-28 w-full overflow-hidden rounded-xl border border-white/10 shadow-lg group-hover:border-primary/40 transition-colors">
-                        <Image
-                          src="/images/hero/creative-agency-team.jpg"
-                          alt="Agurafi Digital Strategy Team & Studio"
-                          fill
-                          unoptimized
-                          className="object-cover object-center brightness-95 group-hover:scale-105 transition-transform duration-700"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent" />
-                        <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-white">
-                          <div className="flex items-center gap-1.5 text-xs font-semibold">
-                            <span className="size-1.5 rounded-full bg-accent" />
-                            <span>Agurafi Strategy &amp; Creative Team</span>
-                          </div>
-                          <span className="text-[10px] font-mono text-white/90 bg-black/70 px-2 py-0.5 rounded border border-white/15">
-                            Addis Ababa &bull; Global
-                          </span>
-                        </div>
-                      </div>
+                      <h3 className="font-heading text-xl font-extrabold leading-snug text-foreground sm:text-2xl">
+                        {item.title}
+                      </h3>
+                      <p className="mt-3 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+                        {item.description}
+                      </p>
                     </div>
                   </div>
                 </Reveal>
-              </div>
+              ))}
             </div>
-          </section>
+          </div>
 
-          {/* Core Values Section - Enhanced with Cinematic Background & Value Prism Watermark */}
-          <section className="relative py-16 lg:py-24 overflow-hidden border-t border-white/10">
-            {/* Dynamic Background Image with Depth & Obsidian-Emerald Overlay */}
-            <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-              <Image
-                src="/images/showcase/workflow-pipeline-bg.jpg"
-                alt="Agurafi Studio Workflow"
-                fill
-                unoptimized
-                className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 sm:h-24">
+            <svg viewBox="0 0 1440 150" preserveAspectRatio="none" className="h-full w-full">
+              <path
+                d="M0 44C300 112 590 135 880 105C1110 81 1290 43 1440 50V150H0V44Z"
+                fill="#06211d"
               />
-              <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/85 to-[#04201c]" />
-              <div className="absolute inset-0 bg-radial-[circle_at_50%_40%] from-primary/10 via-transparent to-transparent" />
-              
-              {/* Alternative Watermark: Architectural Diamond Value Prism */}
-              <div className="absolute -right-12 top-1/2 -translate-y-1/2 w-80 h-80 opacity-[0.07] pointer-events-none select-none text-primary">
-                <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" className="w-full h-full">
-                  <polygon points="100,15 185,100 100,185 15,100" strokeWidth="1.5" />
-                  <polygon points="100,45 155,100 100,155 45,100" strokeWidth="1" strokeDasharray="3 3" />
-                  <polygon points="100,70 130,100 100,130 70,100" strokeWidth="1.5" />
-                  <line x1="100" y1="15" x2="100" y2="185" strokeWidth="0.75" />
-                  <line x1="15" y1="100" x2="185" y2="100" strokeWidth="0.75" />
-                </svg>
-              </div>
-            </div>
+              <path
+                d="M0 78C315 137 600 151 905 124C1130 104 1308 71 1440 76V150H0V78Z"
+                fill="#031814"
+              />
+            </svg>
+          </div>
+        </section>
 
+        {/* 3. Core Values — 2x2 Left-Accented Grid */}
+        <section
+          className="relative overflow-hidden py-14 pb-20 lg:py-20 lg:pb-24"
+          style={{ background: "#031814" }}
+        >
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Reveal className="mx-auto mb-12 max-w-2xl text-center">
-              <h2 className="text-balance font-heading text-2xl sm:text-3xl lg:text-[38px] font-extrabold">
-                Core Values &amp; Guiding Principles
+            <Reveal className="mb-12 max-w-2xl">
+              <span className="mb-3 block text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                Our Principles
+              </span>
+              <h2 className="font-heading text-2xl font-extrabold leading-[1.1] text-foreground text-balance sm:text-3xl lg:text-[38px]">
+                Values behind{" "}
+                <span className="text-gradient-gold">every project.</span>
               </h2>
-              <p className="mt-3 text-pretty text-sm sm:text-base leading-relaxed text-muted">
-                These non-negotiable principles govern every creative sprint, ad dollar spent, and software system we deploy.
-              </p>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               {coreValues.map((value, index) => (
-                <Reveal key={value.title} delay={index * 80}>
-                  <div className="group relative flex h-full flex-col justify-between rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.05] to-black/40 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:bg-white/[0.08]">
+                <Reveal key={value.num} delay={index * 60}>
+                  <div className="flex items-start gap-5 rounded-r-2xl border border-white/10 border-l-2 border-l-primary bg-[#072620]/80 p-6 transition-colors duration-200 hover:bg-[#093129]">
+                    <span className="font-heading text-2xl font-extrabold text-primary/80 tabular-nums">
+                      {value.num}
+                    </span>
                     <div>
-                      <div className="flex items-center justify-between mb-4">
-                        <div className="flex size-11 items-center justify-center rounded-xl bg-primary/15 text-accent border border-primary/20 transition-transform group-hover:scale-105">
-                          <value.icon className="size-5" />
-                        </div>
-                        <span className="font-mono text-sm font-bold text-accent/60 group-hover:text-accent transition-colors">
-                          0{index + 1}
-                        </span>
-                      </div>
-                      <h3 className="mb-2 font-heading text-base sm:text-lg font-bold text-foreground group-hover:text-accent transition-colors">
+                      <h3 className="font-heading text-base font-bold text-foreground sm:text-lg">
                         {value.title}
                       </h3>
-                      <p className="text-xs sm:text-sm leading-relaxed text-muted">
+                      <p className="mt-1.5 text-sm leading-relaxed text-muted">
                         {value.description}
                       </p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-white/5 flex items-center gap-1.5 text-[11px] font-medium text-accent/80">
-                      <CheckCircle2 className="size-3 text-primary" />
-                      <span>Agurafi Standard</span>
-                    </div>
                   </div>
                 </Reveal>
               ))}
             </div>
           </div>
+
+          <WaveDivider fill="#021310" className="relative z-10 mt-12" />
         </section>
 
-        {/* How We Approach Client Challenges - Optimized Spacing & Full Depth */}
-        <section className="relative py-12 lg:py-16 overflow-hidden border-t border-white/5">
-          {/* Dynamic Background Image & Subtle 3D Logo Watermark */}
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <Image
-              src="/images/showcase/workflow-pipeline-bg.jpg"
-              alt=""
-              fill
-              unoptimized
-              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/80 to-[#04201c]" />
-            <div className="absolute inset-0 bg-radial-[circle_at_50%_50%] from-primary/10 via-transparent to-transparent" />
-            {/* Alternative Watermark: Strategic Flow Pipeline */}
-            <div className="absolute -right-12 -top-12 w-80 h-80 opacity-[0.06] select-none pointer-events-none text-accent">
-              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" className="w-full h-full">
-                <path d="M 20,40 Q 70,40 100,100 T 180,160" strokeWidth="2" strokeDasharray="6 4" />
-                <path d="M 20,80 Q 70,80 100,120 T 180,120" strokeWidth="1.5" />
-                <path d="M 20,120 Q 70,120 100,140 T 180,80" strokeWidth="1" />
-                <circle cx="100" cy="100" r="12" strokeWidth="1.5" />
-                <circle cx="20" cy="40" r="5" fill="currentColor" />
-                <circle cx="180" cy="160" r="6" fill="currentColor" />
-              </svg>
-            </div>
-          </div>
-
-          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#062a24]/90 via-[#031c18]/95 to-black/95 p-6 sm:p-10 lg:p-12 shadow-2xl backdrop-blur-md">
-              <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-                <div className="lg:col-span-7">
-                  <h2 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight">
-                    How We Approach Client Challenges
-                  </h2>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted">
-                    We start by dissecting your market positioning, customer economics, and sales friction before writing a single headline or
-                    allocating ad budget. By aligning creative messaging directly with buying intent, we transform raw attention into recurring client revenue.
-                  </p>
-
-                  <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-y border-white/10 py-5">
-                    <div>
-                      <span className="font-mono text-xs font-bold text-accent">01. Audit</span>
-                      <p className="text-[12px] text-muted mt-0.5">Deep funnel diagnosis</p>
-                    </div>
-                    <div>
-                      <span className="font-mono text-xs font-bold text-accent">02. Design</span>
-                      <p className="text-[12px] text-muted mt-0.5">High-retention assets</p>
-                    </div>
-                    <div>
-                      <span className="font-mono text-xs font-bold text-accent">03. Launch</span>
-                      <p className="text-[12px] text-muted mt-0.5">Multi-channel rollout</p>
-                    </div>
-                    <div>
-                      <span className="font-mono text-xs font-bold text-accent">04. Scale</span>
-                      <p className="text-[12px] text-muted mt-0.5">Algorithmic iteration</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-6 flex flex-wrap gap-4">
-                    <Link
-                      href="/services"
-                      className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-br from-primary to-[#c68c12] px-6 py-3 text-xs sm:text-sm font-semibold text-primary-foreground shadow-lg transition-all hover:-translate-y-0.5"
-                    >
-                      Explore Our Services
-                      <ArrowRight className="size-4" />
-                    </Link>
-                    <Link
-                      href="/contact"
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-6 py-3 text-xs sm:text-sm font-semibold text-foreground transition-all hover:bg-white/10"
-                    >
-                      Talk With Our Team
-                    </Link>
-                  </div>
-                </div>
-
-                <div className="space-y-3 lg:col-span-5">
-                  {aboutHighlights.map((highlight) => (
-                    <div
-                      key={highlight.title}
-                      className="flex items-start gap-3.5 rounded-xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-sm transition-all hover:border-primary/40 hover:bg-white/[0.06]"
-                    >
-                      <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/20 text-accent">
-                        <highlight.icon className="size-4.5" />
-                      </div>
-                      <div>
-                        <h4 className="font-heading text-sm sm:text-base font-bold">{highlight.title}</h4>
-                        <p className="mt-0.5 text-xs leading-relaxed text-muted">{highlight.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Real Work in Motion / Production Showcase */}
+        {/* 4. Work in Motion / Video Showcase */}
         <VideoShowcase items={videos} />
 
-        {/* Team Showcase */}
-        <section className="relative py-14 lg:py-20 overflow-hidden border-t border-white/5">
-          {/* Dynamic Background Image & Subtle 3D Logo Watermark */}
-          <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <Image
-              src="/images/showcase/workflow-pipeline-bg.jpg"
-              alt=""
-              fill
-              unoptimized
-              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/80 to-[#04201c]" />
-            <div className="absolute inset-0 bg-radial-[circle_at_50%_50%] from-primary/10 via-transparent to-transparent" />
-            {/* Alternative Watermark: Creative Studio Aperture */}
-            <div className="absolute -left-12 -bottom-12 w-80 h-80 opacity-[0.06] select-none pointer-events-none text-primary">
-              <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" className="w-full h-full">
-                <circle cx="100" cy="100" r="85" strokeWidth="1.5" />
-                <polygon points="100,20 160,55 180,120 140,175 70,180 25,130 35,65" strokeWidth="1" strokeDasharray="4 4" />
-                <path d="M 100,15 L 145,85 L 85,155 L 35,100 Z" strokeWidth="1" />
-                <circle cx="100" cy="100" r="28" strokeWidth="1.5" />
-              </svg>
-            </div>
-          </div>
+        {/* 5. Team Showcase */}
+        <section
+          className="relative overflow-hidden py-20 pb-28 lg:py-24 lg:pb-32"
+          style={{ background: "#031814" }}
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-0 opacity-10"
+            style={{
+              backgroundImage: "radial-gradient(rgba(228,172,35,0.3) 1px, transparent 1px)",
+              backgroundSize: "36px 36px",
+              maskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%)",
+            }}
+          />
 
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Reveal className="mx-auto mb-14 max-w-2xl text-center">
-              <h2 className="mt-2 text-balance font-heading text-2xl sm:text-3xl lg:text-[38px] font-extrabold">
-                Meet The Specialists Behind Agurafi
+            <Reveal className="mx-auto mb-12 max-w-2xl text-center">
+              <h2 className="font-heading text-2xl font-extrabold text-foreground text-balance sm:text-3xl lg:text-[38px]">
+                Meet the{" "}
+                <span className="text-gradient-gold">specialists.</span>
               </h2>
-              <p className="mt-3 text-pretty text-sm sm:text-base leading-relaxed text-muted">
-                A dedicated multidisciplinary team of creative directors, developers, videographers, and growth strategists committed to your success.
+              <p className="mt-3 text-sm leading-relaxed text-muted text-pretty sm:text-base">
+                Strategists, designers, filmmakers, and developers working together.
               </p>
             </Reveal>
 
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-5 sm:gap-6">
               {teamMembers.map((member, index) => (
-                <Reveal key={member.name} delay={index * 100}>
-                  <div className="group h-full rounded-2xl border border-white/10 bg-card p-6 text-center transition-all duration-300 hover:-translate-y-2 hover:border-primary/40 hover:bg-white/[0.07]">
-                    <div className="relative mx-auto mb-5 size-28 overflow-hidden rounded-full border-2 border-primary/30 p-1">
-                      <div className="relative size-full overflow-hidden rounded-full">
-                        <Image
-                          src={member.imageSrc}
-                          alt={member.name}
-                          fill
-                          sizes="112px"
-                          className="object-cover transition-transform duration-500 group-hover:scale-110"
-                        />
-                      </div>
+                <Reveal key={member.name} delay={index * 60} className="h-full">
+                  <div className="relative flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white shadow-lg">
+                    <div className="relative aspect-square w-full overflow-hidden bg-black/40">
+                      <Image
+                        src={member.imageSrc}
+                        alt={member.name}
+                        fill
+                        sizes="(min-width: 1024px) 20vw, (min-width: 640px) 50vw, 100vw"
+                        className="object-cover object-top"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute bottom-3 right-3 flex size-10 items-center justify-center rounded-md bg-primary text-primary-foreground shadow-lg"
+                      >
+                        <Share2 className="size-4" />
+                      </span>
                     </div>
-                    <h3 className="font-heading text-lg font-bold">{member.name}</h3>
-                    <span className="mt-1.5 inline-block rounded-full bg-primary/12 px-3 py-1 text-xs font-semibold text-accent">
-                      {member.role}
-                    </span>
+
+                    <div className="flex flex-col justify-center bg-white px-2 py-2 text-center lg:px-0.5 xl:px-2">
+                      <h3 className="font-heading text-sm font-bold text-[#0b302a]">
+                        {member.name}
+                      </h3>
+                      <p className="mt-1 whitespace-nowrap text-[10px] font-medium leading-snug text-primary lg:text-[9px] xl:text-[10px]">
+                        {member.role}
+                      </p>
+                    </div>
                   </div>
                 </Reveal>
               ))}
             </div>
           </div>
+
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-20 sm:h-24">
+            <svg viewBox="0 0 1440 150" preserveAspectRatio="none" className="h-full w-full">
+              <path
+                d="M0 44C300 112 590 135 880 105C1110 81 1290 43 1440 50V150H0V44Z"
+                fill="#0b302a"
+              />
+              <path
+                d="M0 78C315 137 600 151 905 124C1130 104 1308 71 1440 76V150H0V78Z"
+                fill="#04201c"
+              />
+            </svg>
+          </div>
         </section>
 
-        {/* Ready to Discuss - Open Editorial Studio Aesthetic (No Enclosed Box) */}
-        <section className="relative py-20 lg:py-28 overflow-hidden border-t border-white/10">
-          {/* Showcase Pipeline Ambient Background Image with Dark Emerald/Obsidian Overlay */}
-          <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-            <Image
-              src="/images/showcase/workflow-pipeline-bg.jpg"
-              alt="Agurafi Digital Workflow Pipeline"
-              fill
-              unoptimized
-              className="object-cover object-center opacity-20 sm:opacity-25 scale-110 filter blur-[2px]"
-            />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#04201c] via-[#021310]/85 to-[#04201c]" />
-            <div
-              className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 size-[600px] rounded-full opacity-20 blur-[130px]"
-              style={{ background: "radial-gradient(circle, #e4ac23, transparent 70%)" }}
-            />
-            {/* Subtle Brand Logo Watermark */}
-            <div className="absolute -right-20 top-1/2 -translate-y-1/2 size-96 opacity-[0.06] pointer-events-none select-none">
-              <Image
-                src="/images/branding/agurafi-3d-logo.png"
-                alt="Agurafi 3D Logo Watermark"
-                fill
-                unoptimized
-                className="object-contain"
-              />
-            </div>
-          </div>
+        {/* 6. Final CTA with 5 Floating Service Photos */}
+        <section
+          className="relative overflow-hidden py-16 lg:py-24"
+          style={{ background: "#04201c" }}
+        >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 size-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-10 blur-[120px]"
+            style={{ background: "radial-gradient(circle, #e4ac23, transparent 65%)" }}
+          />
 
-          <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+          <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal>
-              <h2 className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-extrabold tracking-tight text-foreground">
-                Ready to Discuss Your Brand&apos;s <span className="text-gradient-gold">Next Chapter?</span>
-              </h2>
-              <p className="mx-auto mt-3 max-w-2xl text-sm sm:text-base text-muted leading-relaxed">
-                Schedule a consultation to see how our brand strategy, cinematic production, and targeted digital engineering can accelerate your enterprise.
-              </p>
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
-                <Link
-                  href="/contact"
-                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-br from-primary to-[#c68c12] px-7 py-3.5 text-xs sm:text-sm font-semibold text-primary-foreground shadow-[0_10px_30px_rgba(228,172,35,0.35)] transition-all hover:-translate-y-0.5"
-                >
-                  Contact Our Team
-                  <ArrowRight className="size-4" />
-                </Link>
-                <Link
-                  href="/services"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.06] px-7 py-3.5 text-xs sm:text-sm font-semibold text-foreground backdrop-blur-md transition-all hover:bg-white/12 hover:border-white/40"
-                >
-                  View Services
-                </Link>
+              <div
+                className="relative overflow-hidden rounded-3xl px-8 py-14 sm:px-12 lg:px-16"
+                style={{ background: "#0e453d" }}
+              >
+                <div className="pointer-events-none absolute -right-24 -top-24 size-[400px] rounded-full border border-white/[0.06] opacity-50" />
+                <div className="pointer-events-none absolute -right-8 -top-8 size-[300px] rounded-full border border-white/[0.04] opacity-50" />
+                <div className="pointer-events-none absolute bottom-10 right-20 size-[200px] rounded-full border border-white/[0.05] opacity-50" />
+
+                <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-14">
+                  {/* Left: headline + body + buttons */}
+                  <div>
+                    <h2 className="mb-5 font-heading text-2xl font-extrabold leading-[1.1] text-foreground text-balance sm:text-3xl lg:text-[42px] xl:text-[46px]">
+                      Ready to build{" "}
+                      <span className="text-gradient-gold">something great?</span>
+                    </h2>
+                    <p className="mb-8 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+                      Let&apos;s talk about your brand, your goals, and how our team can help you grow.
+                    </p>
+
+                    <div className="mb-8 flex flex-wrap gap-4">
+                      <Link
+                        href="/contact"
+                        className="group inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-primary to-[#c99116] px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-[0_8px_24px_rgba(228,172,35,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_14px_32px_rgba(228,172,35,0.5)]"
+                      >
+                        <span>Get Started</span>
+                        <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </Link>
+                      <Link
+                        href="/services"
+                        className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/[0.05] px-7 py-3.5 text-sm font-semibold text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/[0.1]"
+                      >
+                        <span>View Services</span>
+                      </Link>
+                    </div>
+
+                    <div className="flex flex-col gap-2">
+                      <a
+                        href="mailto:agurafidigtalmarketing@gmail.com"
+                        className="inline-flex items-center gap-2 text-xs text-muted transition-colors hover:text-primary"
+                      >
+                        <Mail className="size-3.5 shrink-0 text-primary" />
+                        agurafidigtalmarketing@gmail.com
+                      </a>
+                      <span className="inline-flex items-center gap-2 text-xs text-muted">
+                        <MapPin className="size-3.5 shrink-0 text-primary" />
+                        Addis Ababa, Ethiopia
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Right: floating card composition using 5 service thumbnails */}
+                  <div className="relative hidden h-[300px] items-center justify-center lg:flex">
+                    {ctaServiceImages.map((service, i) => {
+                      const positions = [
+                        "top-0 left-0",
+                        "top-2 right-2",
+                        "top-24 left-1/2 -translate-x-1/2 z-10",
+                        "bottom-2 left-4",
+                        "bottom-0 right-4",
+                      ]
+                      const rotations = ["-rotate-3", "rotate-4", "rotate-1", "rotate-2", "-rotate-3"]
+                      return (
+                        <div
+                          key={service.id}
+                          className={`absolute ${positions[i]} ${rotations[i]} h-24 w-36 overflow-hidden rounded-xl border border-white/15 shadow-[0_8px_24px_rgba(0,0,0,0.45)]`}
+                        >
+                          <Image
+                            src={service.imageSrc ?? "/images/services/branding.jpg"}
+                            alt={service.title}
+                            fill
+                            sizes="144px"
+                            className="object-cover"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                        </div>
+                      )
+                    })}
+                  </div>
+                </div>
               </div>
             </Reveal>
           </div>

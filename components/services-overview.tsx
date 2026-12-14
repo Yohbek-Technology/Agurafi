@@ -264,10 +264,10 @@ export function ServicesOverview() {
                   key={current}
                   className="h-full origin-left bg-primary"
                   style={{
-                    animation:
-                      isVisible && !prefersReducedMotion
-                        ? "carousel-progress 3s linear forwards"
-                        : "none",
+                    animationName: isVisible && !prefersReducedMotion ? "carousel-progress" : "none",
+                    animationDuration: "3s",
+                    animationTimingFunction: "linear",
+                    animationFillMode: "forwards",
                     animationPlayState: isPaused || !isVisible ? "paused" : "running",
                     transform: "scaleX(0)",
                   }}

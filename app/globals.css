@@ -116,16 +116,16 @@ body {
   animation-play-state: paused;
 }
 
-/* ── Hero bottom curve divider — slow lift animation ── */
-@keyframes curve-rise {
-  0%   { transform: translateY(6px);  }
-  50%  { transform: translateY(0px);  }
-  100% { transform: translateY(6px);  }
+/* ── Hero bottom arc divider — slow breathing lift ── */
+@keyframes arc-breathe {
+  0%   { transform: scaleY(1);    }
+  50%  { transform: scaleY(1.12); }
+  100% { transform: scaleY(1);    }
 }
 
-.hero-curve-divider svg {
-  animation: curve-rise 7s ease-in-out infinite;
-  transform-origin: center bottom;
+.hero-arc-divider svg {
+  animation: arc-breathe 8s ease-in-out infinite;
+  transform-origin: center top;
 }
 
 /* ── Typewriter reveal (left → right) for card hover label ── */
@@ -161,7 +161,8 @@ body {
     animation: none !important;
   }
   .curve-divider-animate svg,
-  .hero-curve-divider svg {
+  .hero-curve-divider svg,
+  .hero-arc-divider svg {
     animation: none !important;
   }
 }

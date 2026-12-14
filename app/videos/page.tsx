@@ -34,9 +34,6 @@ export default function VideosPage() {
 
           <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Reveal className="mx-auto max-w-2xl text-center">
-              <span className="mb-3 block text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-                Production Portfolio
-              </span>
               <h1 className="font-heading text-3xl font-extrabold leading-[1.1] text-foreground text-balance sm:text-4xl lg:text-[46px]">
                 Explore our{" "}
                 <span className="text-gradient-gold">video collection.</span>

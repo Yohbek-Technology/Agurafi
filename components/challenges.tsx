@@ -16,13 +16,10 @@ export function Challenges() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-2 lg:gap-16">
+        <div className="grid grid-cols-1 items-stretch gap-14 lg:grid-cols-2 lg:gap-16">
 
-          {/* Left: label + headline + body + stat bars + link */}
+          {/* Left: headline + body + stat bars */}
           <Reveal>
-            <span className="block mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-              About Agurafi
-            </span>
             <h2 className="font-heading text-2xl sm:text-3xl lg:text-[42px] font-extrabold text-foreground leading-[1.1] text-balance mb-5">
               Built for{" "}
               <span
@@ -36,7 +33,7 @@ export function Challenges() {
               Agurafi is a full-service digital marketing agency based in Addis Ababa, Ethiopia. We combine creative strategy, design, and performance marketing to help brands gain visibility, build authority, and convert audiences into customers.
             </p>
 
-            <div className="mb-8 flex flex-col gap-4">
+            <div className="flex flex-col gap-4">
               {aboutStats.map((stat) => (
                 <div
                   key={stat.label}
@@ -52,14 +49,14 @@ export function Challenges() {
             </div>
           </Reveal>
 
-          {/* Right: photo card with floating location badge */}
-          <Reveal delay={100} className="relative">
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 aspect-[5/6] max-w-sm mx-auto lg:mx-0 lg:max-w-none">
+          {/* Right: real photo card matching text column height */}
+          <Reveal delay={100} className="relative h-full">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 aspect-[4/3] max-w-md mx-auto lg:mx-0 lg:max-w-none lg:aspect-auto lg:h-full">
               <Image
-                src="/images/about/agurafi-digital-vision.jpg"
-                alt="Agurafi — digital vision"
+                src="/images/hero/creative-agency-team.jpg"
+                alt="Agurafi creative and strategy team"
                 fill
-                sizes="(min-width: 1024px) 40vw, 100vw"
+                sizes="(min-width: 1024px) 45vw, 100vw"
                 className="object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#031814]/60 via-transparent to-transparent" />

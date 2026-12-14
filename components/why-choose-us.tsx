@@ -1,115 +1,102 @@
-import Link from "next/link"
-import { ArrowRight } from "lucide-react"
-import { whyChooseUsData, aboutStats } from "@/lib/data"
 import { Reveal } from "@/components/reveal"
+import { WaveDivider } from "@/components/wave-divider"
+
+const processSteps = [
+  {
+    num: "01",
+    title: "Discovery & Strategy",
+    description: "Audit your brand, analyze competitors, and map a full-funnel growth plan.",
+  },
+  {
+    num: "02",
+    title: "Creative & Design",
+    description: "Produce brand assets, visuals, and campaigns built for maximum conversion.",
+  },
+  {
+    num: "03",
+    title: "Execution & Launch",
+    description: "Deploy ads, publish content, and launch digital touchpoints with precision.",
+  },
+  {
+    num: "04",
+    title: "Measure & Scale",
+    description: "Track performance, optimize continuously, and scale what works.",
+  },
+]
 
 export function WhyChooseUs() {
   return (
     <section
       id="why-choose-us"
-      className="relative py-16 sm:py-20 lg:py-28 overflow-hidden"
-      style={{ background: "#f4f7f5" }}
+      className="relative overflow-hidden"
+      style={{ background: "#021310" }}
     >
-      {/* Subtle geometric watermark */}
+      {/* Wave top */}
+      <WaveDivider fill="#021310" flip className="relative z-10" />
+
+      {/* Ambient glow */}
       <div
-        className="pointer-events-none absolute inset-0 z-0 opacity-25"
+        className="pointer-events-none absolute inset-0 z-0"
         style={{
-          backgroundImage: "radial-gradient(rgba(4,32,28,0.12) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
+          background: "radial-gradient(ellipse 70% 60% at 50% 40%, rgba(228,172,35,0.06) 0%, transparent 70%)",
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-2 lg:gap-16">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+        <Reveal className="mx-auto mb-16 max-w-2xl text-center">
+          <h2 className="font-heading text-2xl sm:text-3xl lg:text-[42px] font-extrabold text-foreground leading-[1.1] text-balance">
+            From brief to results,{" "}
+            <span className="text-gradient-gold">we own every step.</span>
+          </h2>
+          <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted text-pretty">
+            A clear, proven 4-step process that takes you from initial idea to measurable growth.
+          </p>
+        </Reveal>
 
-          {/* Left column: label + headline + body + CTA + stats */}
-          <Reveal>
-            <span
-              className="block mb-3 text-[11px] font-bold uppercase tracking-[0.18em]"
-              style={{ color: "#e4ac23" }}
-            >
-              Why Agurafi
-            </span>
-            <h2
-              className="font-heading text-2xl sm:text-3xl lg:text-[42px] font-extrabold leading-[1.1] text-balance mb-5"
-              style={{ color: "#04201c" }}
-            >
-              Why Partner With{" "}
-              <span className="text-gradient-gold">Agurafi</span>
-            </h2>
-            <p className="text-sm sm:text-base leading-relaxed mb-8 max-w-md" style={{ color: "#4a6b63" }}>
-              Creative ambition paired with engineering discipline and performance focus. We treat your growth as our mandate — not a deliverable.
-            </p>
+        {/* Horizontal 4-step timeline */}
+        <div className="relative">
+          {/* Connector line (desktop) */}
+          <div
+            className="pointer-events-none absolute top-[26px] left-[12.5%] right-[12.5%] hidden h-px lg:block"
+            style={{
+              background: "linear-gradient(90deg, transparent, rgba(228,172,35,0.3) 10%, rgba(228,172,35,0.3) 90%, transparent)",
+            }}
+          />
 
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 text-sm font-semibold transition-all duration-200 hover:translate-x-0.5"
-              style={{ color: "#e4ac23" }}
-            >
-              More about us <ArrowRight className="size-4" />
-            </Link>
-
-            {/* Stat strip */}
-            <div className="mt-10 pt-8 border-t grid grid-cols-3 gap-6" style={{ borderColor: "rgba(4,32,28,0.1)" }}>
-              {aboutStats.map((stat, i) => (
-                <div
-                  key={stat.label}
-                  className={i > 0 ? "border-l pl-6" : ""}
-                  style={i > 0 ? { borderColor: "rgba(4,32,28,0.1)" } : undefined}
-                >
-                  <div className="font-heading text-2xl sm:text-3xl font-extrabold text-gradient-gold">
-                    {stat.value}
-                  </div>
-                  <div className="mt-1 text-xs sm:text-sm" style={{ color: "#4a6b63" }}>
-                    {stat.label}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </Reveal>
-
-          {/* Right column: 4 feature cards stacked */}
-          <div className="flex flex-col gap-4">
-            {whyChooseUsData.map((item, index) => {
-              const Icon = item.icon
-              return (
-                <Reveal key={item.title} delay={index * 70}>
+          <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+            {processSteps.map((step, index) => (
+              <Reveal key={step.num} delay={index * 80}>
+                <div className="group relative flex flex-col items-center text-center">
+                  {/* Giant ghost number */}
                   <div
-                    className="group relative flex items-start gap-4 rounded-xl border p-5 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(4,32,28,0.1)]"
-                    style={{
-                      background: "#ffffff",
-                      borderColor: "rgba(4,32,28,0.1)",
-                    }}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-6 left-1/2 -translate-x-1/2 select-none font-heading font-black leading-none text-white"
+                    style={{ fontSize: "clamp(80px, 12vw, 120px)", opacity: 0.04 }}
                   >
-                    {/* Gold icon */}
-                    <div
-                      className="mt-0.5 flex size-10 shrink-0 items-center justify-center rounded-full transition-all duration-300 group-hover:scale-105"
-                      style={{
-                        background: "rgba(228,172,35,0.12)",
-                        border: "1.5px solid rgba(228,172,35,0.4)",
-                      }}
-                    >
-                      <Icon className="size-5" style={{ color: "#e4ac23" }} />
-                    </div>
-
-                    <div>
-                      <h3
-                        className="font-heading text-sm sm:text-base font-extrabold mb-1.5 transition-colors"
-                        style={{ color: "#04201c" }}
-                      >
-                        {item.title}
-                      </h3>
-                      <p className="text-xs sm:text-[13px] leading-relaxed" style={{ color: "#4a6b63" }}>
-                        {item.description}
-                      </p>
-                    </div>
+                    {step.num}
                   </div>
-                </Reveal>
-              )
-            })}
+
+                  {/* Gold-outlined number circle */}
+                  <div className="relative z-10 mb-6 flex size-[52px] items-center justify-center rounded-full border-2 border-primary/60 bg-gradient-to-br from-[#0c3832] to-[#041c18] shadow-[0_0_20px_rgba(228,172,35,0.2)] transition-all duration-300 group-hover:border-primary group-hover:shadow-[0_0_30px_rgba(228,172,35,0.4)]">
+                    <span className="font-heading text-sm font-black text-accent">{step.num}</span>
+                  </div>
+
+                  <h3 className="font-heading text-base sm:text-lg font-extrabold text-foreground mb-2 transition-colors group-hover:text-accent">
+                    {step.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-[13px] leading-relaxed text-muted max-w-[200px]">
+                    {step.description}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </div>
+
+      {/* Wave bottom */}
+      <WaveDivider fill="#0a352f" className="relative z-10" />
     </section>
   )
 }

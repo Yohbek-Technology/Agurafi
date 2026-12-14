@@ -1,81 +1,68 @@
 import Image from "next/image"
-import { partnerLogos } from "@/lib/data"
+import { teamMembers } from "@/lib/data"
 import { Reveal } from "@/components/reveal"
 
 export function SocialProof() {
-  // Double the array so the ticker loops seamlessly
-  const logos = [...partnerLogos, ...partnerLogos]
-
   return (
     <section
-      id="clients"
-      className="relative py-16 lg:py-20 overflow-hidden"
-      style={{ background: "#f4f7f5" }}
+      id="team-preview"
+      className="relative py-20 lg:py-28 overflow-hidden"
+      style={{ background: "#031814" }}
     >
-      {/* Subtle dot watermark */}
+      {/* Subtle dot overlay */}
       <div
-        className="pointer-events-none absolute inset-0 z-0 opacity-20"
+        className="pointer-events-none absolute inset-0 z-0 opacity-10"
         style={{
-          backgroundImage: "radial-gradient(rgba(4,32,28,0.15) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
+          backgroundImage: "radial-gradient(rgba(228,172,35,0.3) 1px, transparent 1px)",
+          backgroundSize: "36px 36px",
+          maskImage: "radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%)",
         }}
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mx-auto mb-10 max-w-2xl text-center">
-          <span
-            className="block mb-3 text-[11px] font-bold uppercase tracking-[0.18em]"
-            style={{ color: "#e4ac23", letterSpacing: "0.18em" }}
-          >
-            Trusted By
+        <Reveal className="mx-auto mb-12 max-w-2xl text-center">
+          <span className="block mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+            The Team
           </span>
-          <h2
-            className="font-heading text-2xl sm:text-3xl lg:text-[34px] font-extrabold leading-tight text-balance"
-            style={{ color: "#04201c" }}
-          >
-            Brands That Trust{" "}
-            <span className="text-gradient-gold">Agurafi</span>
+          <h2 className="font-heading text-2xl sm:text-3xl lg:text-[38px] font-extrabold text-foreground text-balance">
+            The people behind{" "}
+            <span className="text-gradient-gold">Agurafi.</span>
           </h2>
-          <p className="mt-3 text-sm leading-relaxed text-pretty" style={{ color: "#4a6b63" }}>
-            Delivering performance campaigns, brand identities, and modern web solutions across diverse Ethiopian industries.
+          <p className="mt-3 text-sm sm:text-base leading-relaxed text-muted text-pretty">
+            A dedicated team of creative directors, engineers, videographers, and strategists.
           </p>
         </Reveal>
-      </div>
 
-      {/* Marquee ticker */}
-      <div className="relative overflow-hidden">
-        {/* Left fade */}
-        <div
-          className="pointer-events-none absolute left-0 top-0 bottom-0 z-10 w-24"
-          style={{ background: "linear-gradient(90deg, #f4f7f5, transparent)" }}
-        />
-        {/* Right fade */}
-        <div
-          className="pointer-events-none absolute right-0 top-0 bottom-0 z-10 w-24"
-          style={{ background: "linear-gradient(-90deg, #f4f7f5, transparent)" }}
-        />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 sm:gap-5">
+          {teamMembers.map((member, index) => (
+            <Reveal key={member.name} delay={index * 60}>
+              <div className="group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-[#0a352f] to-[#031814] transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/40">
+                {/* Portrait photo */}
+                <div className="relative aspect-[4/5] w-full overflow-hidden bg-black/40">
+                  <Image
+                    src={member.imageSrc}
+                    alt={member.name}
+                    fill
+                    sizes="(min-width: 1024px) 240px, (min-width: 640px) 50vw, 100vw"
+                    className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#031814] via-black/10 to-transparent" />
+                </div>
 
-        <div className="flex ticker-track gap-6 py-3">
-          {logos.map((partner, i) => (
-            <div
-              key={`${partner.name}-${i}`}
-              title={partner.name}
-              className="flex-none flex h-16 items-center justify-center rounded-xl border px-5 py-2 transition-all duration-200 hover:border-primary/50"
-              style={{
-                background: "#ffffff",
-                borderColor: "rgba(4,32,28,0.1)",
-                minWidth: "120px",
-              }}
-            >
-              <Image
-                src={partner.imageSrc}
-                alt={partner.name}
-                width={120}
-                height={40}
-                style={{ width: "auto" }}
-                className="max-h-8 w-auto max-w-[100px] object-contain"
-              />
-            </div>
+                {/* Name + role panel */}
+                <div className="relative flex flex-col justify-center p-4 text-center">
+                  <h3 className="font-heading text-sm font-bold text-foreground transition-colors group-hover:text-accent">
+                    {member.name}
+                  </h3>
+                  <p className="mt-1 text-[11px] font-medium leading-snug text-muted">
+                    {member.role}
+                  </p>
+                </div>
+
+                {/* Gold bottom border on hover */}
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left" />
+              </div>
+            </Reveal>
           ))}
         </div>
       </div>

@@ -5,7 +5,6 @@ import { ArrowRight } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Reveal } from "@/components/reveal"
-import { WaveDivider } from "@/components/wave-divider"
 import { services } from "@/lib/data"
 
 export const metadata: Metadata = {
@@ -162,12 +161,10 @@ export default function ServicesPage() {
               )
             })}
           </div>
-
-          <WaveDivider fill="#04201c" className="relative z-10 mt-14" />
         </section>
 
         {/* 3. Open Editorial CTA */}
-        <section className="relative overflow-hidden py-16 lg:py-24" style={{ background: "#04201c" }}>
+        <section className="relative overflow-hidden border-t border-white/10 py-16 lg:py-24" style={{ background: "#04201c" }}>
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-1/2 size-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-15 blur-[110px]"

@@ -1,6 +1,4 @@
 import Image from "next/image"
-import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 import { aboutStats } from "@/lib/data"
 import { Reveal } from "@/components/reveal"
 
@@ -8,7 +6,7 @@ export function Challenges() {
   return (
     <section
       id="challenges"
-      className="relative py-20 lg:py-28 overflow-hidden"
+      className="relative overflow-hidden pt-20 pb-16 lg:pt-28 lg:pb-20"
       style={{ background: "#031814" }}
     >
       {/* Ambient glow */}
@@ -38,33 +36,25 @@ export function Challenges() {
               Agurafi is a full-service digital marketing agency based in Addis Ababa, Ethiopia. We combine creative strategy, design, and performance marketing to help brands gain visibility, build authority, and convert audiences into customers.
             </p>
 
-            {/* Stat bars with gold left border */}
-            <div className="flex flex-col gap-4 mb-8">
+            <div className="mb-8 flex flex-col gap-4">
               {aboutStats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-4"
-                  style={{ borderLeftWidth: "3px", borderLeftColor: "#e4ac23" }}
+                  className="flex items-center gap-5"
                 >
-                  <span className="font-heading text-2xl font-extrabold text-gradient-gold min-w-[64px]">
+                  <span aria-hidden="true" className="h-10 w-[3px] shrink-0 rounded-full bg-primary" />
+                  <span className="min-w-[64px] font-heading text-3xl font-extrabold text-primary tabular-nums">
                     {stat.value}
                   </span>
-                  <span className="text-sm font-medium text-muted">{stat.label}</span>
+                  <span className="text-sm font-medium uppercase text-muted">{stat.label}</span>
                 </div>
               ))}
             </div>
-
-            <Link
-              href="/about"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-all duration-200 hover:translate-x-0.5"
-            >
-              Meet the Team <ArrowRight className="size-4" />
-            </Link>
           </Reveal>
 
           {/* Right: photo card with floating location badge */}
           <Reveal delay={100} className="relative">
-            <div className="relative overflow-hidden rounded-3xl border border-white/10 aspect-[4/5] max-w-sm mx-auto lg:mx-0 lg:max-w-none">
+            <div className="relative overflow-hidden rounded-3xl border border-white/10 aspect-[5/6] max-w-sm mx-auto lg:mx-0 lg:max-w-none">
               <Image
                 src="/images/about/agurafi-digital-vision.jpg"
                 alt="Agurafi — digital vision"
@@ -86,6 +76,32 @@ export function Challenges() {
           </Reveal>
 
         </div>
+      </div>
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-14"
+      >
+        <svg viewBox="0 0 1440 56" preserveAspectRatio="none" className="h-full w-full">
+          <path
+            d="M0 28C160 4 320 4 480 28S800 52 960 28S1280 4 1440 28L1440 56H0Z"
+            fill="#021310"
+          />
+          <path
+            d="M0 28C160 4 320 4 480 28S800 52 960 28S1280 4 1440 28"
+            fill="none"
+            stroke="rgba(255,255,255,0.16)"
+            strokeDasharray="2 10"
+            strokeLinecap="round"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M650 42C690 49 750 49 790 42"
+            fill="none"
+            stroke="#e4ac23"
+            strokeLinecap="round"
+            strokeWidth="2"
+          />
+        </svg>
       </div>
     </section>
   )

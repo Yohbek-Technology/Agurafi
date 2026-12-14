@@ -1,249 +1,182 @@
-"use client"
-
 import Image from "next/image"
 import Link from "next/link"
-import { ArrowRight, Check } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 
-const checks = [
-  "Web & Mobile Development",
-  "Custom Software Solutions",
-  "End-to-End Delivery",
+const projectWindows = [
+  {
+    title: "Branding",
+    message: "Your brand should feel unmistakably yours.",
+    image: "/images/services/branding.jpeg",
+    alt: "Brand identity campaign artwork",
+    className:
+      "left-[36%] top-[1%] z-10 h-[37%] w-[62%] sm:left-[38%] sm:w-[60%]",
+    sizes: "(min-width: 1280px) 430px, (min-width: 768px) 38vw, 65vw",
+  },
+  {
+    title: "Social Media",
+    message: "Content that starts real conversations.",
+    image: "/images/services/social-media-management.jpeg",
+    alt: "Social media campaign artwork",
+    className:
+      "left-[2%] top-[14%] z-20 h-[55%] w-[57%] sm:left-[3%] sm:w-[56%]",
+    sizes: "(min-width: 1280px) 410px, (min-width: 768px) 36vw, 60vw",
+  },
+  {
+    title: "Paid Ads",
+    message: "Campaigns built to turn attention into action.",
+    image: "/images/services/paid-ads.jpeg",
+    alt: "Paid advertising campaign artwork",
+    className:
+      "left-[38%] top-[31%] z-30 h-[35%] w-[58%] sm:left-[40%] sm:w-[56%]",
+    sizes: "(min-width: 1280px) 410px, (min-width: 768px) 36vw, 60vw",
+  },
+  {
+    title: "Video Editing",
+    message: "Stories shaped frame by frame.",
+    image: "/images/services/video-editing.jpeg",
+    alt: "Video editing project timeline",
+    className:
+      "left-[4%] top-[51%] z-40 h-[38%] w-[57%] sm:left-[5%] sm:w-[56%]",
+    sizes: "(min-width: 1280px) 410px, (min-width: 768px) 36vw, 60vw",
+  },
+  {
+    title: "Web Development",
+    message: "Digital experiences built for growth.",
+    image: "/images/services/web-dev.jpeg",
+    alt: "Code editor displaying web development work",
+    className:
+      "left-[37%] top-[62%] z-50 h-[37%] w-[61%] sm:left-[39%] sm:w-[60%]",
+    sizes: "(min-width: 1280px) 440px, (min-width: 768px) 38vw, 64vw",
+  },
 ]
 
-const CHROME = 26
-
-const cards = [
-  {
-    label: "Branding",
-    src: "/images/services/branding.jpeg",
-    top: 0, left: 200, w: 340, h: 175, z: 10, rot: "0deg",
-  },
-  {
-    label: "Social Media",
-    src: "/images/services/social-media-management.jpeg",
-    top: 35, left: 0, w: 340, h: 295, z: 20, rot: "-1deg",
-  },
-  {
-    label: "Video Editing",
-    src: "/images/services/video-editing.jpeg",
-    top: 175, left: 175, w: 340, h: 175, z: 30, rot: "0deg",
-  },
-  {
-    label: "Paid Ads",
-    src: "/images/services/paid-ads.jpeg",
-    top: 305, left: 10, w: 340, h: 175, z: 20, rot: "0deg",
-  },
-  {
-    label: "Web Development",
-    src: "/images/services/web-dev.jpeg",
-    top: 325, left: 195, w: 380, h: 235, z: 40, rot: "1deg",
-  },
-]
+function ProjectWindow({
+  title,
+  message,
+  image,
+  alt,
+  className,
+  sizes,
+}: (typeof projectWindows)[number]) {
+  return (
+    <div
+      className={`group absolute overflow-hidden rounded-t-[10px] rounded-b-md border border-white/75 bg-[#f7f8f6] shadow-[0_20px_55px_rgba(0,0,0,0.42)] transition-transform duration-300 ease-out hover:z-[60] hover:scale-[1.035] hover:shadow-[0_28px_70px_rgba(0,0,0,0.5)] ${className}`}
+    >
+      <div className="flex h-7 items-center gap-1.5 border-b border-black/10 px-2.5 sm:h-8 sm:px-3">
+        <span className="size-2 rounded-full bg-[#ff6a63]" />
+        <span className="size-2 rounded-full bg-[#ffc34d]" />
+        <span className="size-2 rounded-full bg-[#54cb77]" />
+        <span className="ml-2 truncate text-[9px] font-semibold tracking-wide text-[#26312e] sm:text-[10px]">
+          {title}
+        </span>
+      </div>
+      <div className="relative h-[calc(100%-1.75rem)] sm:h-[calc(100%-2rem)]">
+        <Image
+          src={image}
+          alt={alt}
+          fill
+          sizes={sizes}
+          className="object-cover transition-[filter,transform] duration-300 ease-out group-hover:scale-105 group-hover:blur-[3px]"
+        />
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#031814]/40 px-4 opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+          <p className="max-w-[30ch] text-center text-xs font-medium leading-relaxed text-white sm:text-sm group-hover:animate-[typeReveal_0.9s_steps(45,end)_both]">
+            {message}
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
 
 export function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-hidden"
-      style={{ background: "linear-gradient(170deg,#062622 0%,#04201c 55%,#031814 100%)" }}
+      className="relative isolate min-h-[100svh] overflow-hidden bg-[#04201c] pb-28 pt-28 sm:pt-32 lg:flex lg:min-h-[min(92svh,760px)] lg:items-start lg:pb-4 lg:pt-[190px]"
     >
-      {/* dot-grid texture */}
       <div
-        className="pointer-events-none absolute inset-0 z-0"
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
         style={{
-          backgroundImage: "radial-gradient(rgba(228,172,35,0.45) 1px,transparent 1px)",
-          backgroundSize: "36px 36px",
-          opacity: 0.11,
-          maskImage: "radial-gradient(ellipse 85% 70% at 50% 40%,black 10%,transparent 80%)",
+          background:
+            "radial-gradient(ellipse 42% 60% at 79% 38%, rgba(19,80,68,0.32), transparent 76%), linear-gradient(118deg, #06211d 0%, #031a17 54%, #06231e 100%)",
         }}
       />
-
-      {/* ambient gold glow */}
       <div
-        className="pointer-events-none absolute -top-40 -right-20 z-0 h-[600px] w-[600px] rounded-full blur-[120px]"
-        style={{ background: "radial-gradient(circle,rgba(228,172,35,0.12),transparent 65%)" }}
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-36 top-20 -z-10 size-[30rem] rounded-full border border-white/[0.035] sm:size-[42rem]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-20 top-36 -z-10 size-[22rem] rounded-full border border-primary/[0.08] sm:size-[32rem]"
       />
 
-      <div
-        className="relative z-10 mx-auto max-w-7xl px-6 sm:px-10 lg:px-16"
-        style={{ paddingTop: "clamp(112px,10vw,160px)", paddingBottom: "clamp(120px,13vw,180px)" }}
-      >
-        <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-0">
-
-          {/* LEFT */}
-          <div className="flex flex-col shrink-0" style={{ width: "clamp(280px,40%,440px)" }}>
-            <h1
-              className="font-heading font-extrabold leading-[1.1] tracking-tight text-white"
-              style={{ fontSize: "clamp(32px,3.8vw,52px)" }}
-            >
-              We Build{" "}
+      <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-8 lg:px-4">
+        <div className="relative z-20 max-w-[580px] py-5 lg:py-0">
+          <h1 className="font-heading text-[clamp(2rem,2.5vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.045em] text-foreground">
+            We Build{" "}
+            <span className="relative inline-block whitespace-normal text-gradient-gold sm:whitespace-nowrap">
+              Digital Solutions
               <span
-                style={{
-                  background: "linear-gradient(100deg,#e4ac23 0%,#f5c94a 55%,#fbe3a3 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
-                Digital Solutions
-              </span>
-              <br />
-              That{" "}
-              <span
-                style={{
-                  background: "linear-gradient(100deg,#e4ac23 0%,#f5c94a 55%,#fbe3a3 100%)",
-                  WebkitBackgroundClip: "text",
-                  WebkitTextFillColor: "transparent",
-                  backgroundClip: "text",
-                }}
-              >
-                Move Businesses
-              </span>{" "}
-              Forward.
-            </h1>
+                aria-hidden="true"
+                className="absolute -bottom-1 left-0 h-[2px] w-full rounded-full bg-primary/80"
+              />
+            </span>
+            {" "}
+            <br className="hidden sm:block" />
+            That{" "}
+            <span className="text-gradient-gold">Move Businesses</span> Forward.
+          </h1>
 
-            <p
-              className="mt-5 text-sm leading-relaxed"
-              style={{ color: "#b0c4bc", maxWidth: 340 }}
+          <p className="mt-5 max-w-[510px] text-sm leading-6 text-muted sm:mt-6 sm:text-[15px] sm:leading-7">
+            We build innovative platforms that connect businesses, customers,
+            and partners, making complex digital marketing feel practical,
+            modern, and effortless.
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-8">
+            <Link
+              href="/services"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full bg-gradient-to-br from-primary to-[#c68c12] px-5 text-[13px] font-semibold text-primary-foreground shadow-[0_8px_24px_rgba(228,172,35,0.28)] transition hover:-translate-y-0.5 hover:shadow-[0_12px_30px_rgba(228,172,35,0.38)] sm:px-6"
             >
-              We build innovative platforms that connect businesses, customers, and
-              partners, making complex digital marketing feel practical, modern, and
-              effortless.
-            </p>
-
-            <div className="mt-7 flex items-center gap-3 flex-wrap">
-              <Link
-                href="/services"
-                className="inline-flex items-center gap-2 rounded-full font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5"
-                style={{
-                  background: "linear-gradient(to right,#e4ac23,#c99116)",
-                  color: "#08201b",
-                  padding: "12px 24px",
-                  boxShadow: "0 8px 24px rgba(228,172,35,0.3)",
-                }}
-              >
-                Explore Our Services
-                <ArrowRight size={15} />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex items-center rounded-full font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5"
-                style={{
-                  color: "#f4f7f5",
-                  border: "1px solid rgba(255,255,255,0.2)",
-                  background: "rgba(255,255,255,0.04)",
-                  padding: "12px 24px",
-                  backdropFilter: "blur(12px)",
-                }}
-              >
-                Start a Project
-              </Link>
-            </div>
-
-            <div className="mt-5 flex items-center gap-5 flex-nowrap">
-              {checks.map((c) => (
-                <span
-                  key={c}
-                  className="flex items-center gap-1.5 whitespace-nowrap"
-                  style={{ color: "#b0c4bc", fontSize: 12, fontWeight: 500 }}
-                >
-                  <Check size={12} style={{ color: "#e4ac23", flexShrink: 0 }} />
-                  {c}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* RIGHT — 5-card overlapping collage */}
-          <div
-            className="relative hidden lg:block flex-1"
-            style={{ height: 580, overflow: "visible" }}
-          >
-            {/* ambient glow behind cards */}
-            <div
-              className="pointer-events-none absolute blur-3xl"
-              style={{
-                inset: 0,
-                background: "radial-gradient(ellipse at 60% 45%,rgba(228,172,35,0.15),transparent 65%)",
-                opacity: 0.6,
-              }}
-            />
-
-            {cards.map(({ label, src, top, left, w, h, z, rot }) => (
-              <div
-                key={label}
-                className="absolute overflow-hidden rounded-xl group transition-all duration-500 hover:scale-[1.03]"
-                style={{
-                  top, left, width: w, height: h, zIndex: z,
-                  transform: `rotate(${rot})`,
-                  border: "1px solid rgba(255,255,255,0.18)",
-                  boxShadow: "0 20px 56px rgba(0,0,0,0.7)",
-                }}
-              >
-                {/* macOS chrome bar */}
-                <div
-                  className="flex shrink-0 items-center gap-[6px] px-3"
-                  style={{
-                    height: CHROME,
-                    background: "rgba(255,255,255,0.95)",
-                    borderBottom: "1px solid rgba(0,0,0,0.08)",
-                  }}
-                >
-                  <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#ff5f57", display: "inline-block" }} />
-                  <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#febc2e", display: "inline-block" }} />
-                  <span style={{ width: 9, height: 9, borderRadius: "50%", background: "#28c840", display: "inline-block" }} />
-                  <span
-                    className="ml-2 truncate"
-                    style={{ color: "#1a1a1a", fontSize: 10, fontWeight: 600 }}
-                  >
-                    {label}
-                  </span>
-                </div>
-
-                {/* full-bleed image */}
-                <div className="relative w-full" style={{ height: h - CHROME }}>
-                  <Image
-                    src={src}
-                    alt={label}
-                    fill
-                    className="object-cover transition-all duration-500 group-hover:scale-[1.03] group-hover:blur-[2px]"
-                    sizes="400px"
-                  />
-                  {/* hover label */}
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                    <span
-                      className="text-xs font-bold text-white px-3 py-1.5 rounded-full whitespace-nowrap"
-                      style={{
-                        background: "rgba(228,172,35,0.22)",
-                        border: "1px solid rgba(228,172,35,0.5)",
-                        backdropFilter: "blur(8px)",
-                        animation: "typeReveal 0.4s steps(16,end) forwards",
-                      }}
-                    >
-                      {label}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            ))}
+              Explore Our Services
+              <ArrowRight className="size-4" />
+            </Link>
+            <Link
+              href="/contact"
+              className="inline-flex min-h-11 items-center rounded-full border border-white/15 bg-white/[0.025] px-5 text-[13px] font-semibold text-foreground transition hover:border-primary/50 hover:bg-primary/10 sm:px-6"
+            >
+              Start a Project
+            </Link>
           </div>
 
         </div>
+
+        <div
+          role="group"
+          aria-label="Examples of Agurafi's creative and digital services"
+          className="relative mx-auto h-[min(90vw,440px)] w-full max-w-[700px] sm:h-[480px] lg:ml-auto lg:h-[500px] xl:h-[520px]"
+        >
+          {projectWindows.map((project) => (
+            <ProjectWindow key={project.title} {...project} />
+          ))}
+        </div>
       </div>
 
-      {/* bottom curved divider — matches Yohbek's smooth arc into next section */}
-      <div
-        aria-hidden="true"
-        className="hero-arc-divider pointer-events-none absolute bottom-0 inset-x-0 z-20"
-        style={{ lineHeight: 0 }}
-      >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 sm:h-28">
         <svg
-          viewBox="0 0 1440 110"
-          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 1440 150"
           preserveAspectRatio="none"
-          style={{ display: "block", width: "100%", height: 110 }}
+          className="h-full w-full"
         >
-          <path d="M0,110 C480,8 960,8 1440,110 L1440,110 L0,110 Z" fill="#031814" />
+          <path
+            d="M0 44C300 112 590 135 880 105C1110 81 1290 43 1440 50V150H0V44Z"
+            fill="#0b302a"
+          />
+          <path
+            d="M0 78C315 137 600 151 905 124C1130 104 1308 71 1440 76V150H0V78Z"
+            fill="#031814"
+          />
         </svg>
       </div>
     </section>

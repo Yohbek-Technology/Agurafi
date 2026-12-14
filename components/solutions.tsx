@@ -1,41 +1,65 @@
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { services } from "@/lib/data"
 import { Reveal } from "@/components/reveal"
+
+const solutionTiles = [
+  {
+    id: "paid-advertising",
+    title: "Paid Advertising",
+    description: "Meta, Google & TikTok campaigns",
+  },
+  {
+    id: "social-media-management",
+    title: "Social Media",
+    description: "Content calendars & community",
+  },
+  {
+    id: "social-media-marketing",
+    title: "Social Campaigns",
+    description: "Campaigns for reach & growth",
+  },
+  {
+    id: "branding-identity",
+    title: "Brand Identity",
+    description: "Strategy, visuals & identity",
+  },
+  {
+    id: "video-editing-motion",
+    title: "Video Editing",
+    description: "Promotional & social videos",
+  },
+  {
+    id: "graphic-design",
+    title: "Graphic Design",
+    description: "Posters & digital assets",
+  },
+]
 
 export function Solutions() {
   return (
     <section
       id="solutions"
-      className="relative py-20 lg:py-28 overflow-hidden"
+      className="relative overflow-hidden pt-12 pb-28 sm:pt-14 sm:pb-32 lg:pt-12 lg:pb-36"
       style={{ background: "#0a352f" }}
     >
-      {/* Subtle ambient glow */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background: "radial-gradient(ellipse 60% 50% at 80% 50%, rgba(228,172,35,0.06) 0%, transparent 70%)",
-        }}
-      />
-
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-start gap-14 lg:grid-cols-2 lg:gap-16">
-
-          {/* Left: label + headline + body + CTA */}
-          <Reveal className="lg:sticky lg:top-28">
-            <span className="block mb-4 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-              Why Agurafi
-            </span>
-            <h2 className="font-heading text-2xl sm:text-3xl lg:text-[42px] font-extrabold text-foreground leading-[1.1] text-balance mb-5">
-              We create campaigns that{" "}
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <Reveal className="max-w-[34rem]">
+            <h2 className="mb-5 text-balance font-heading text-[clamp(1.5rem,2.7vw,2.875rem)] font-extrabold leading-[1.08] text-foreground max-[360px]:text-[22px]">
+              We create campaigns{" "}
+              <br className="hidden sm:block" />
+              that{" "}
               <span
-                className="text-gradient-gold"
-                style={{ textDecoration: "underline", textDecorationColor: "#e4ac23", textDecorationThickness: "3px", textUnderlineOffset: "6px" }}
+                className="relative inline-block whitespace-nowrap"
               >
                 work.
+                <span
+                  aria-hidden="true"
+                  className="absolute -bottom-1 left-0 h-[3px] w-full rounded-full bg-primary"
+                />
               </span>
             </h2>
-            <p className="text-sm sm:text-base leading-relaxed text-muted max-w-md mb-8">
+            <p className="mb-8 max-w-md text-pretty text-base leading-relaxed text-muted sm:text-lg">
               From brand identity to performance campaigns, we bring together creative strategy, design, and technology to help Ethiopian businesses grow online.
             </p>
             <Link
@@ -46,34 +70,46 @@ export function Solutions() {
             </Link>
           </Reveal>
 
-          {/* Right: 2×3 grid of service capability cards */}
-          <div className="grid grid-cols-2 gap-3 sm:gap-4">
-            {services.slice(0, 6).map((service, index) => {
-              const Icon = service.icon
+          <div className="grid grid-cols-1 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 sm:grid-cols-2 xl:grid-cols-3">
+            {solutionTiles.map((service, index) => {
               return (
-                <Reveal key={service.id} delay={index * 50}>
-                  <div
-                    className="group relative flex flex-col rounded-xl border border-white/10 bg-white/[0.03] p-4 transition-all duration-300 hover:border-primary/50 hover:bg-white/[0.06]"
+                <Reveal key={service.id} className="h-full" delay={index * 50}>
+                  <Link
+                    href={`/services#${service.id}`}
+                    className="group relative isolate flex min-h-28 h-full flex-col justify-center overflow-hidden bg-[#0b3832] px-5 py-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
                   >
-                    <div
-                      className="mb-3 flex size-9 items-center justify-center rounded-lg"
-                      style={{ background: "rgba(228,172,35,0.12)", border: "1px solid rgba(228,172,35,0.3)" }}
-                    >
-                      <Icon className="size-4 text-primary" />
-                    </div>
-                    <h3 className="font-heading text-xs sm:text-sm font-bold text-foreground leading-snug mb-1 group-hover:text-accent transition-colors line-clamp-2">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 z-0 bg-[#031814] opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute left-5 top-5 z-10 h-0.5 w-5 rounded-full bg-primary opacity-0 transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100"
+                    />
+                    <h3 className="relative z-10 mb-1 font-heading text-[13px] font-bold leading-snug text-foreground sm:text-sm">
                       {service.title}
                     </h3>
-                    <p className="text-[11px] leading-relaxed text-muted line-clamp-2">
+                    <p className="relative z-10 text-[11px] leading-4 text-muted sm:text-xs">
                       {service.description}
                     </p>
-                  </div>
+                  </Link>
                 </Reveal>
               )
             })}
           </div>
-
         </div>
+      </div>
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-24 sm:h-28">
+        <svg viewBox="0 0 1440 150" preserveAspectRatio="none" className="h-full w-full">
+          <path
+            d="M0 44C300 112 590 135 880 105C1110 81 1290 43 1440 50V150H0V44Z"
+            fill="#0b302a"
+          />
+          <path
+            d="M0 78C315 137 600 151 905 124C1130 104 1308 71 1440 76V150H0V78Z"
+            fill="#04201c"
+          />
+        </svg>
       </div>
     </section>
   )

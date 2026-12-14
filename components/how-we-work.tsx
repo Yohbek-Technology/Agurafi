@@ -6,7 +6,7 @@ export function HowWeWork() {
   return (
     <section
       id="how-we-work"
-      className="relative py-20 lg:py-28 overflow-hidden"
+      className="relative overflow-hidden py-12 lg:py-16"
       style={{ background: "#0a352f" }}
     >
       {/* Subtle ambient glow */}
@@ -16,7 +16,7 @@ export function HowWeWork() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <Reveal className="mx-auto mb-12 max-w-2xl text-center">
+        <Reveal className="mx-auto mb-8 max-w-2xl text-center">
           <span className="block mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
             Trusted By
           </span>
@@ -34,15 +34,16 @@ export function HowWeWork() {
           {partnerLogos.map((partner, index) => (
             <Reveal key={partner.name} delay={index * 40}>
               <div
-                className="group flex aspect-[3/2] items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-sm transition-all duration-300 hover:border-primary/50 hover:bg-white/[0.07] hover:shadow-[0_4px_20px_rgba(228,172,35,0.1)]"
+                className="group flex h-20 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] p-4 backdrop-blur-sm transition-all duration-300 hover:border-primary/50 hover:bg-white/[0.07] hover:shadow-[0_4px_20px_rgba(228,172,35,0.1)] sm:h-24"
               >
                 <Image
                   src={partner.imageSrc}
                   alt={partner.name}
-                  width={120}
-                  height={40}
-                  style={{ width: "auto" }}
-                  className="max-h-8 w-auto max-w-[80px] object-contain opacity-75 transition-opacity duration-300 group-hover:opacity-100"
+                  width={144}
+                  height={48}
+                  loading={index < 6 ? "eager" : "lazy"}
+                  sizes="144px"
+                  className="h-12 w-36 max-w-full object-contain opacity-90 transition-opacity duration-200 group-hover:opacity-100"
                 />
               </div>
             </Reveal>

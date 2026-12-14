@@ -1,29 +1,110 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react"
 import { services } from "@/lib/data"
 import { Reveal } from "@/components/reveal"
 
+type SlidePosition = "previous" | "active" | "next" | "hidden-left" | "hidden-right"
+
+const AUTO_ADVANCE_MS = 3000
+
+const slidePositionClasses: Record<SlidePosition, string> = {
+  previous: "-translate-x-[152%] z-10 opacity-70",
+  active: "-translate-x-1/2 z-20 opacity-100",
+  next: "translate-x-[52%] z-10 opacity-70",
+  "hidden-left": "-translate-x-[252%] z-0 opacity-0",
+  "hidden-right": "translate-x-[252%] z-0 opacity-0",
+}
+
+function getSlidePosition(index: number, current: number, total: number): SlidePosition {
+  const offset = (index - current + total) % total
+
+  if (offset === 0) return "active"
+  if (offset === 1) return "next"
+  if (offset === total - 1) return "previous"
+
+  return offset < total / 2 ? "hidden-right" : "hidden-left"
+}
+
 export function ServicesOverview() {
-  const [current, setCurrent] = useState(0)
   const total = services.length
+  const sectionRef = useRef<HTMLElement>(null)
+  const [current, setCurrent] = useState(Math.min(1, total - 1))
+  const [isVisible, setIsVisible] = useState(false)
+  const [isPaused, setIsPaused] = useState(false)
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+  const remainingTimeRef = useRef(AUTO_ADVANCE_MS)
+  const timerStartedAtRef = useRef<number | null>(null)
 
-  const prev = () => setCurrent((c) => (c - 1 + total) % total)
-  const next = () => setCurrent((c) => (c + 1) % total)
+  const resetTimer = () => {
+    remainingTimeRef.current = AUTO_ADVANCE_MS
+    timerStartedAtRef.current = null
+  }
 
-  const service = services[current]
+  const prev = () => {
+    resetTimer()
+    setCurrent((index) => (index - 1 + total) % total)
+  }
+
+  const next = () => {
+    resetTimer()
+    setCurrent((index) => (index + 1) % total)
+  }
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setIsVisible(entry.isIntersecting),
+      { threshold: 0.1 },
+    )
+    observer.observe(section)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const updatePreference = () => setPrefersReducedMotion(mediaQuery.matches)
+    updatePreference()
+    mediaQuery.addEventListener("change", updatePreference)
+    return () => mediaQuery.removeEventListener("change", updatePreference)
+  }, [])
+
+  useEffect(() => {
+    if (!isVisible || isPaused || prefersReducedMotion || total < 2) return
+
+    timerStartedAtRef.current = performance.now()
+    const timeoutId = window.setTimeout(() => {
+      remainingTimeRef.current = AUTO_ADVANCE_MS
+      timerStartedAtRef.current = null
+      setCurrent((index) => (index + 1) % total)
+    }, remainingTimeRef.current)
+
+    return () => {
+      window.clearTimeout(timeoutId)
+      if (timerStartedAtRef.current !== null) {
+        remainingTimeRef.current = Math.max(
+          0,
+          remainingTimeRef.current - (performance.now() - timerStartedAtRef.current),
+        )
+        timerStartedAtRef.current = null
+      }
+    }
+  }, [current, isPaused, isVisible, prefersReducedMotion, total])
 
   return (
     <section
+      ref={sectionRef}
       id="services-overview"
-      className="relative py-20 lg:py-28 overflow-hidden"
+      className="relative overflow-hidden py-20 lg:py-28"
       style={{ background: "#04201c" }}
     >
-      {/* Subtle dot overlay */}
       <div
+        aria-hidden="true"
         className="pointer-events-none absolute inset-0 z-0 opacity-10"
         style={{
           backgroundImage: "radial-gradient(rgba(228,172,35,0.3) 1px, transparent 1px)",
@@ -33,124 +114,175 @@ export function ServicesOverview() {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-        {/* Section header */}
         <Reveal className="mb-12">
-          <span className="block mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-            Selected Work
-          </span>
-          <h2 className="font-heading text-2xl sm:text-3xl lg:text-[42px] font-extrabold text-foreground leading-tight text-balance">
-            Campaigns that{" "}
-            <span className="text-gradient-gold">delivered.</span>
+          <h2 className="text-balance font-heading text-2xl font-extrabold leading-tight text-foreground sm:text-3xl lg:text-[42px]">
+            Projects that <span className="text-gradient-gold">shipped.</span>
           </h2>
         </Reveal>
 
-        {/* Large carousel card */}
-        <Reveal>
+        <div
+          onPointerEnter={() => setIsPaused(true)}
+          onPointerLeave={() => setIsPaused(false)}
+          onFocusCapture={() => setIsPaused(true)}
+          onBlurCapture={() => setIsPaused(false)}
+        >
           <div
-            className="relative overflow-hidden rounded-3xl border border-white/10"
-            style={{ background: "#0a352f" }}
+            className="relative mx-auto h-[620px] w-full overflow-hidden sm:h-[640px] lg:h-[460px]"
+            aria-live="off"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[380px]">
+            {services.map((service, index) => {
+              const position = getSlidePosition(index, current, total)
+              const isActive = position === "active"
 
-              {/* Left: service image */}
-              <div className="relative overflow-hidden min-h-[260px] lg:min-h-[380px]">
-                <Image
+              return (
+                <article
                   key={service.id}
-                  src={service.imageSrc ?? "/images/services/branding.jpg"}
-                  alt={service.title}
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover transition-all duration-500"
-                  priority
-                />
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0a352f] opacity-60 hidden lg:block" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a352f] via-black/10 to-transparent lg:hidden" />
-              </div>
-
-              {/* Right: project details */}
-              <div className="flex flex-col justify-center p-8 lg:p-12">
-                <span className="block mb-3 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
-                  {service.title.split(" ")[0]} · Service
-                </span>
-
-                <h3 className="font-heading text-xl sm:text-2xl lg:text-3xl font-extrabold text-foreground leading-tight mb-4">
-                  {service.title}
-                </h3>
-
-                <p className="text-sm leading-relaxed text-muted mb-6 max-w-md">
-                  {service.description}
-                </p>
-
-                {/* Tags / deliverables as chips */}
-                <div className="flex flex-wrap gap-2 mb-8">
-                  {(service.deliverables ?? []).slice(0, 3).map((tag) => (
-                    <span
-                      key={tag}
-                      className="rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-primary"
-                    >
-                      {tag.split(" ").slice(0, 3).join(" ")}
-                    </span>
-                  ))}
-                </div>
-
-                <Link
-                  href={`/services#${service.id}`}
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-all duration-200 hover:translate-x-0.5"
+                  aria-hidden={!isActive}
+                  className={`absolute left-1/2 top-0 h-full w-[80%] transition-[translate,opacity] duration-200 ease-out motion-reduce:transition-none ${slidePositionClasses[position]} ${!isActive ? "pointer-events-none" : ""}`}
                 >
-                  Discuss a Similar Project <ArrowRight className="size-4" />
-                </Link>
-              </div>
-            </div>
-          </div>
-        </Reveal>
+                  <div className="relative grid h-full grid-cols-1 overflow-hidden rounded-[26px] border border-white/10 bg-[#031814] shadow-[0_24px_70px_rgba(0,0,0,0.28)] lg:grid-cols-2">
+                    <div className="relative min-h-[220px] overflow-hidden lg:min-h-0">
+                      <Image
+                        src={service.imageSrc ?? "/images/services/branding.jpg"}
+                        alt={isActive ? service.title : ""}
+                        fill
+                        sizes="(min-width: 1024px) 40vw, 80vw"
+                        loading={isActive ? "eager" : "lazy"}
+                        className="object-cover"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-[#031814] via-transparent to-transparent opacity-90 lg:hidden" />
+                      <span className="absolute left-5 top-5 z-10 rounded-full bg-primary px-3 py-1 text-[10px] font-bold text-primary-foreground">
+                        {String(services.indexOf(service) + 1).padStart(2, "0")} /{" "}
+                        {String(total).padStart(2, "0")}
+                      </span>
+                    </div>
 
-        {/* Navigation */}
-        <div className="mt-8 flex items-center justify-between">
-          {/* Arrow buttons */}
-          <div className="flex items-center gap-3">
+                    <div className="relative flex flex-col justify-center bg-[#031814] p-5 sm:p-8 lg:p-10">
+                      <div className="relative z-20">
+                        <span className="mb-3 block text-[11px] font-bold uppercase tracking-[0.18em] text-primary">
+                          {service.title.split(" ")[0]} · Service
+                        </span>
+
+                        <h3 className="mb-4 font-heading text-xl font-extrabold leading-tight text-foreground sm:text-2xl lg:text-3xl">
+                          {service.title}
+                        </h3>
+
+                        <p className="mb-6 max-w-md text-sm leading-relaxed text-muted sm:text-base">
+                          {service.description}
+                        </p>
+
+                        <div className="mb-7 flex flex-wrap gap-2">
+                          {(service.deliverables ?? []).slice(0, 3).map((tag) => (
+                            <span
+                              key={tag}
+                              className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[10px] font-medium text-muted"
+                            >
+                              {tag.split(" ").slice(0, 3).join(" ")}
+                            </span>
+                          ))}
+                        </div>
+
+                        {isActive && (
+                          <Link
+                            href={`/services#${service.id}`}
+                            className="inline-flex items-center gap-2 text-sm font-semibold text-primary transition-transform duration-200 hover:translate-x-0.5"
+                          >
+                            Discuss a Similar Project <ArrowRight className="size-4" />
+                          </Link>
+                        )}
+                      </div>
+                    </div>
+
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-y-0 left-[42%] z-10 hidden w-[16%] bg-gradient-to-r from-transparent via-[#031814]/80 to-[#031814] shadow-[-18px_0_36px_rgba(0,0,0,0.6)] lg:block"
+                    />
+                  </div>
+                </article>
+              )
+            })}
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 z-30 w-16 bg-gradient-to-r from-[#04201c] to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 z-30 w-16 bg-gradient-to-l from-[#04201c] to-transparent"
+            />
+
             <button
+              type="button"
               onClick={prev}
               aria-label="Previous project"
-              className="flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-muted transition-all duration-200 hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
+              className="absolute left-3 top-1/2 z-40 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#031814] text-white shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <ChevronLeft className="size-5" />
             </button>
             <button
+              type="button"
               onClick={next}
               aria-label="Next project"
-              className="flex size-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-muted transition-all duration-200 hover:border-primary/50 hover:bg-primary/10 hover:text-primary"
+              className="absolute right-3 top-1/2 z-40 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-[#031814] text-white shadow-lg transition-transform duration-200 hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <ChevronRight className="size-5" />
             </button>
           </div>
 
-          {/* Dot navigation */}
-          <div className="flex items-center gap-2">
-            {services.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setCurrent(i)}
-                aria-label={`Go to slide ${i + 1}`}
-                className="carousel-dot transition-all duration-200"
-                style={{
-                  width: i === current ? "24px" : "8px",
-                  height: "8px",
-                  borderRadius: "4px",
-                  background: i === current ? "#e4ac23" : "rgba(255,255,255,0.2)",
-                }}
-              />
-            ))}
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
+            <nav aria-label="Project carousel navigation" className="flex items-center gap-4">
+              <div className="flex items-center gap-2 sm:gap-3">
+                {services.map((service, index) => {
+                  const isCurrent = current === index
+
+                  return (
+                    <button
+                      key={service.id}
+                      type="button"
+                      aria-label={`Go to project ${index + 1}`}
+                      aria-current={isCurrent ? "true" : undefined}
+                      onClick={() => {
+                        if (isCurrent) return
+                        resetTimer()
+                        setCurrent(index)
+                      }}
+                      className={`rounded-full transition-colors duration-150 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                        isCurrent
+                          ? "h-2 w-8 bg-primary"
+                          : "size-2 bg-white/30 hover:bg-white/60"
+                      }`}
+                    />
+                  )
+                })}
+              </div>
+
+              <div
+                aria-hidden="true"
+                className="h-px w-20 overflow-hidden rounded-full bg-white/20 sm:w-28"
+              >
+                <div
+                  key={current}
+                  className="h-full origin-left bg-primary"
+                  style={{
+                    animation:
+                      isVisible && !prefersReducedMotion
+                        ? "carousel-progress 3s linear forwards"
+                        : "none",
+                    animationPlayState: isPaused || !isVisible ? "paused" : "running",
+                    transform: "scaleX(0)",
+                  }}
+                />
+              </div>
+            </nav>
+
+            <Link
+              href="/services"
+              className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-foreground transition-colors duration-150 hover:text-primary"
+            >
+              View All Work <ArrowRight className="size-4" />
+            </Link>
           </div>
-
-          {/* Counter */}
-          <span className="text-sm font-semibold text-muted">
-            <span className="text-foreground">{String(current + 1).padStart(2, "0")}</span>
-            {" / "}
-            {String(total).padStart(2, "0")}
-          </span>
         </div>
-
       </div>
     </section>
   )

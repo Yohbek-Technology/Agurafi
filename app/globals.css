@@ -105,6 +105,15 @@ body {
   }
 }
 
+@keyframes carousel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 .ticker-track {
   display: flex;
   width: max-content;

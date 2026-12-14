@@ -1,26 +1,29 @@
 interface WaveDividerProps {
-  /** The fill color of the wave shape (the section below the wave) */
+  /** Fill color — the section that appears below the curve */
   fill?: string
-  /** Whether the wave faces upward (top divider) or downward (bottom divider) */
+  /** Flip vertically so the curve bowls downward instead of upward */
   flip?: boolean
   className?: string
 }
+
 
 export function WaveDivider({ fill = "#04201c", flip = false, className = "" }: WaveDividerProps) {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none w-full leading-none overflow-hidden ${className}`}
+      className={`pointer-events-none w-full overflow-hidden leading-none curve-divider-animate ${className}`}
       style={{ lineHeight: 0 }}
     >
       <svg
-        viewBox="0 0 1440 80"
+        viewBox="0 0 1440 90"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
-        className={`block w-full h-12 sm:h-16 lg:h-20 ${flip ? "rotate-180" : ""}`}
+        className={`block w-full h-14 sm:h-18 lg:h-[90px] ${flip ? "scale-y-[-1]" : ""}`}
+        style={{ display: "block" }}
       >
+  
         <path
-          d="M0,40 C240,80 480,0 720,40 C960,80 1200,0 1440,40 L1440,80 L0,80 Z"
+          d="M0,90 C360,0 1080,0 1440,90 L1440,90 L0,90 Z"
           fill={fill}
         />
       </svg>

@@ -1,0 +1,9 @@
+{
+  "verdict": "APPROVED",
+  "findings": [
+    "Duplicated capabilities data — solutions.tsx defines a local `capabilities` const whose content is identical to `solutionsData` in lib/data.ts. Import solutionsData and map over it, or extend its type to include href and num fields. Changes to step descriptions must currently be made in two places.",
+    "HowWeWork deliverables have no data home — stepDetails in how-we-work.tsx is a parallel hardcoded array indexed positionally against workStepsData. If a step is added, removed, or reordered in lib/data.ts, stepDetails silently falls out of sync. Add deliverables: string[] to the WorkStepItem type and move the content into workStepsData.",
+    "Marquee section has no landmark accessibility — the ticker's outer <div> has no role or aria-label. Adding role=\"region\" aria-label=\"Trusted clients\" and role=\"list\" / role=\"listitem\" on the item containers would let assistive technology announce the section and skip it if desired."
+  ],
+  "reviewDoc": "/home/yohannes/repo/Agurafi/.agents/tasks/home-redesign/review.md"
+}

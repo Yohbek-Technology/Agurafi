@@ -34,15 +34,7 @@ export function WhyChooseUs() {
       {/* Wave top */}
       <WaveDivider fill="#021310" flip className="relative z-10" />
 
-      {/* Ambient glow */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0"
-        style={{
-          background: "radial-gradient(ellipse 70% 60% at 50% 40%, rgba(228,172,35,0.06) 0%, transparent 70%)",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 pb-16 sm:px-6 lg:px-8 lg:py-16 lg:pb-24">
         <Reveal className="mx-auto mb-16 max-w-2xl text-center">
           <h2 className="font-heading text-2xl sm:text-3xl lg:text-[42px] font-extrabold text-foreground leading-[1.1] text-balance">
             From brief to results,{" "}

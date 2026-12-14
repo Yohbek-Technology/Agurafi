@@ -5,6 +5,8 @@ import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react"
 
 interface FormState {
   name: string
+  company: string
+  phone: string
   email: string
   subject: string
   message: string
@@ -19,12 +21,14 @@ interface FormErrors {
 }
 
 interface ContactFormProps {
-  variant?: "dark" | "white"
+  variant?: "dark" | "white" | "embedded"
 }
 
 export function ContactForm({ variant = "white" }: ContactFormProps) {
   const [formData, setFormData] = useState<FormState>({
     name: "",
+    company: "",
+    phone: "",
     email: "",
     subject: "",
     message: "",
@@ -100,6 +104,8 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
         body: JSON.stringify({
           access_key: accessKey,
           name: formData.name.trim(),
+          company: formData.company.trim(),
+          phone: formData.phone.trim(),
           email: formData.email.trim(),
           subject: formData.subject.trim(),
           message: formData.message.trim(),
@@ -113,6 +119,8 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
         setSubmitStatus("success")
         setFormData({
           name: "",
+          company: "",
+          phone: "",
           email: "",
           subject: "",
           message: "",
@@ -132,13 +140,19 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
   }
 
   const isWhite = variant === "white"
+  const isEmbedded = variant === "embedded"
+  const labelClassName = isWhite ? "text-slate-800" : isEmbedded ? "text-muted" : "text-accent"
 
   return (
     <div
-      className={`relative rounded-3xl p-6 sm:p-9 shadow-[0_24px_50px_rgba(0,0,0,0.45)] transition-all ${
-        isWhite
-          ? "border border-white/60 bg-gradient-to-b from-[#ffffff] via-[#fbfcfd] to-[#f4f7f6] text-slate-900"
-          : "border border-white/10 bg-card text-foreground backdrop-blur-md"
+      className={`relative ${
+        isEmbedded
+          ? "text-foreground"
+          : `rounded-3xl p-6 shadow-[0_24px_50px_rgba(0,0,0,0.45)] transition-all sm:p-9 ${
+              isWhite
+                ? "border border-white/60 bg-gradient-to-b from-[#ffffff] via-[#fbfcfd] to-[#f4f7f6] text-slate-900"
+                : "border border-white/10 bg-card text-foreground backdrop-blur-md"
+            }`
       }`}
     >
       {/* Success Notification */}
@@ -172,7 +186,7 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
         </div>
       )}
 
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <form onSubmit={handleSubmit} noValidate className="grid grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
         {/* Web3Forms Honeypot Spam Protection */}
         <input
           type="checkbox"
@@ -189,9 +203,7 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
         <div>
           <label
             htmlFor="fullName"
-            className={`mb-2 block text-xs font-bold uppercase tracking-wider ${
-              isWhite ? "text-slate-800" : "text-accent"
-            }`}
+            className={`mb-1.5 block text-xs font-bold uppercase tracking-wider ${labelClassName}`}
           >
             Full Name <span className="text-red-500">*</span>
           </label>
@@ -206,7 +218,7 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
             }}
             placeholder="e.g. Abebe Bikila"
             disabled={isSubmitting}
-            className={`w-full rounded-xl border px-4 py-3.5 text-sm transition-colors focus:outline-none focus:ring-2 ${
+            className={`min-h-11 w-full rounded-lg border px-3.5 py-2 text-sm transition-colors focus:outline-none focus:ring-2 ${
               isWhite
                 ? "border-slate-300 bg-slate-50/90 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-amber-600 focus:ring-amber-500/20"
                 : "border-white/10 bg-black/25 text-foreground placeholder:text-muted/60 focus:border-primary/50 focus:ring-primary/20"
@@ -215,13 +227,56 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
           {errors.name && <p className="mt-1.5 text-xs text-red-500 font-medium">{errors.name}</p>}
         </div>
 
-        {/* Email Field */}
+        <div>
+          <label
+            htmlFor="companyName"
+            className={`mb-1.5 block text-xs font-bold uppercase tracking-wider ${labelClassName}`}
+          >
+            Company
+          </label>
+          <input
+            id="companyName"
+            type="text"
+            autoComplete="organization"
+            value={formData.company}
+            onChange={(e) => setFormData((prev) => ({ ...prev, company: e.target.value }))}
+            placeholder="Your company"
+            disabled={isSubmitting}
+            className={`min-h-11 w-full rounded-lg border px-3.5 py-2 text-sm transition-colors focus:outline-none focus:ring-2 ${
+              isWhite
+                ? "border-slate-300 bg-slate-50/90 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-amber-600 focus:ring-amber-500/20"
+                : "border-white/10 bg-black/25 text-foreground placeholder:text-muted/60 focus:border-primary/50 focus:ring-primary/20"
+            }`}
+          />
+        </div>
+
+        <div>
+          <label
+            htmlFor="phoneNumber"
+            className={`mb-1.5 block text-xs font-bold uppercase tracking-wider ${labelClassName}`}
+          >
+            Phone Number
+          </label>
+          <input
+            id="phoneNumber"
+            type="tel"
+            autoComplete="tel"
+            value={formData.phone}
+            onChange={(e) => setFormData((prev) => ({ ...prev, phone: e.target.value }))}
+            placeholder="Your phone number"
+            disabled={isSubmitting}
+            className={`min-h-11 w-full rounded-lg border px-3.5 py-2 text-sm transition-colors focus:outline-none focus:ring-2 ${
+              isWhite
+                ? "border-slate-300 bg-slate-50/90 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-amber-600 focus:ring-amber-500/20"
+                : "border-white/10 bg-black/25 text-foreground placeholder:text-muted/60 focus:border-primary/50 focus:ring-primary/20"
+            }`}
+          />
+        </div>
+
         <div>
           <label
             htmlFor="emailAddress"
-            className={`mb-2 block text-xs font-bold uppercase tracking-wider ${
-              isWhite ? "text-slate-800" : "text-accent"
-            }`}
+            className={`mb-1.5 block text-xs font-bold uppercase tracking-wider ${labelClassName}`}
           >
             Email Address <span className="text-red-500">*</span>
           </label>
@@ -229,6 +284,7 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
             id="emailAddress"
             type="email"
             required
+            autoComplete="email"
             value={formData.email}
             onChange={(e) => {
               setFormData((prev) => ({ ...prev, email: e.target.value }))
@@ -236,7 +292,7 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
             }}
             placeholder="e.g. name@company.com"
             disabled={isSubmitting}
-            className={`w-full rounded-xl border px-4 py-3.5 text-sm transition-colors focus:outline-none focus:ring-2 ${
+            className={`min-h-11 w-full rounded-lg border px-3.5 py-2 text-sm transition-colors focus:outline-none focus:ring-2 ${
               isWhite
                 ? "border-slate-300 bg-slate-50/90 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-amber-600 focus:ring-amber-500/20"
                 : "border-white/10 bg-black/25 text-foreground placeholder:text-muted/60 focus:border-primary/50 focus:ring-primary/20"
@@ -246,12 +302,10 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
         </div>
 
         {/* Subject Field */}
-        <div>
+        <div className="sm:col-span-2">
           <label
             htmlFor="subject"
-            className={`mb-2 block text-xs font-bold uppercase tracking-wider ${
-              isWhite ? "text-slate-800" : "text-accent"
-            }`}
+            className={`mb-1.5 block text-xs font-bold uppercase tracking-wider ${labelClassName}`}
           >
             Subject <span className="text-red-500">*</span>
           </label>
@@ -266,7 +320,7 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
             }}
             placeholder="e.g. Growth Marketing & Paid Ads Inquiry"
             disabled={isSubmitting}
-            className={`w-full rounded-xl border px-4 py-3.5 text-sm transition-colors focus:outline-none focus:ring-2 ${
+            className={`min-h-11 w-full rounded-lg border px-3.5 py-2 text-sm transition-colors focus:outline-none focus:ring-2 ${
               isWhite
                 ? "border-slate-300 bg-slate-50/90 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-amber-600 focus:ring-amber-500/20"
                 : "border-white/10 bg-black/25 text-foreground placeholder:text-muted/60 focus:border-primary/50 focus:ring-primary/20"
@@ -276,19 +330,17 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
         </div>
 
         {/* Message Field */}
-        <div>
+        <div className="sm:col-span-2">
           <label
             htmlFor="message"
-            className={`mb-2 block text-xs font-bold uppercase tracking-wider ${
-              isWhite ? "text-slate-800" : "text-accent"
-            }`}
+            className={`mb-1.5 block text-xs font-bold uppercase tracking-wider ${labelClassName}`}
           >
             Your Message <span className="text-red-500">*</span>
           </label>
           <textarea
             id="message"
             required
-            rows={5}
+            rows={3}
             value={formData.message}
             onChange={(e) => {
               setFormData((prev) => ({ ...prev, message: e.target.value }))
@@ -296,7 +348,7 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
             }}
             placeholder="Tell us about your brand, current challenges, and what you aim to achieve..."
             disabled={isSubmitting}
-            className={`w-full resize-y rounded-xl border px-4 py-3.5 text-sm transition-colors focus:outline-none focus:ring-2 ${
+            className={`min-h-24 w-full resize-y rounded-lg border px-3.5 py-2 text-sm transition-colors focus:outline-none focus:ring-2 ${
               isWhite
                 ? "border-slate-300 bg-slate-50/90 text-slate-900 placeholder:text-slate-400 focus:bg-white focus:border-amber-600 focus:ring-amber-500/20"
                 : "border-white/10 bg-black/25 text-foreground placeholder:text-muted/60 focus:border-primary/50 focus:ring-primary/20"
@@ -306,11 +358,11 @@ export function ContactForm({ variant = "white" }: ContactFormProps) {
         </div>
 
         {/* Submit Button */}
-        <div>
+        <div className="sm:col-span-2">
           <button
             type="submit"
             disabled={isSubmitting}
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-primary to-[#c68c12] px-8 py-4 text-base font-semibold text-primary-foreground shadow-[0_8px_24px_rgba(228,172,35,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(228,172,35,0.5)] disabled:cursor-not-allowed disabled:opacity-60 active:scale-95"
+            className="group inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-primary to-[#c68c12] px-8 py-3 text-sm font-semibold text-primary-foreground shadow-[0_8px_24px_rgba(228,172,35,0.35)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(228,172,35,0.5)] disabled:cursor-not-allowed disabled:opacity-60 active:scale-95"
           >
             {isSubmitting ? (
               <>

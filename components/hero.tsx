@@ -10,38 +10,45 @@ const heroChecks = [
   "End-to-End Delivery",
 ]
 
+const CARD_W = 300
+const CARD_H_TALL = 195
+const CARD_H_SHORT = 170
+const CHROME_H = 28
+
 const cards = [
   {
     label: "Social Media",
     src: "/images/services/social-media-management.jpeg",
-    top: 40, left: 0, width: 290, height: 320, z: 20,
+    top: 20, left: 0, width: CARD_W, height: CARD_H_TALL, z: 20,
     rotate: "-1deg",
   },
   {
     label: "Paid Ads",
     src: "/images/services/paid-ads.jpeg",
-    top: 310, left: 0, width: 290, height: 260, z: 15,
+    top: 230, left: 0, width: CARD_W, height: CARD_H_SHORT, z: 15,
     rotate: "0deg",
   },
   {
     label: "Branding",
     src: "/images/services/branding.jpeg",
-    top: 0, left: 265, width: 420, height: 250, z: 10,
+    top: 0, left: CARD_W - 40, width: CARD_W, height: CARD_H_TALL, z: 10,
     rotate: "0deg",
   },
   {
     label: "Video Editing",
     src: "/images/services/video-editing.jpeg",
-    top: 210, left: 240, width: 400, height: 230, z: 25,
+    top: 210, left: CARD_W - 20, width: CARD_W, height: CARD_H_SHORT, z: 25,
     rotate: "0deg",
   },
   {
     label: "Web Development",
     src: "/images/services/web-dev.jpeg",
-    top: 360, left: 270, width: 440, height: 250, z: 35,
+    top: 390, left: CARD_W - 10, width: CARD_W, height: CARD_H_TALL, z: 35,
     rotate: "1deg",
   },
 ]
+
+const CONTAINER_H = 620
 
 export function Hero() {
   return (
@@ -64,8 +71,8 @@ export function Hero() {
           style={{ background: "radial-gradient(circle, #e4ac23, transparent 60%)" }}
         />
 
-        <div className="relative z-10 mx-auto max-w-[1400px] px-4 sm:px-6 lg:px-10 pt-28 sm:pt-32 lg:pt-40 pb-24 lg:pb-32">
-          <div className="grid grid-cols-1 items-center lg:grid-cols-[380px_1fr] gap-6 lg:gap-4">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 pt-28 sm:pt-32 lg:pt-40 pb-20 lg:pb-28">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10 lg:gap-8">
 
             <div className="flex flex-col text-left">
               <h1
@@ -80,7 +87,7 @@ export function Hero() {
                 Forward.
               </h1>
 
-              <p className="mt-4 text-sm text-muted leading-relaxed max-w-[310px]">
+              <p className="mt-4 text-sm text-muted leading-relaxed max-w-[320px]">
                 We build innovative platforms that connect businesses, customers, and
                 partners, making complex digital marketing feel practical, modern, and
                 effortless.
@@ -112,7 +119,7 @@ export function Hero() {
               </div>
             </div>
 
-            <div className="relative hidden lg:block" style={{ height: 630 }}>
+            <div className="relative hidden lg:block" style={{ height: CONTAINER_H }}>
               <div
                 className="absolute inset-0 pointer-events-none opacity-20 blur-3xl"
                 style={{ background: "radial-gradient(ellipse at 55% 50%, rgba(228,172,35,0.2), transparent 65%)" }}
@@ -135,7 +142,7 @@ export function Hero() {
                   <div
                     className="flex items-center gap-1.5 px-3 shrink-0"
                     style={{
-                      height: 28,
+                      height: CHROME_H,
                       background: "rgba(255,255,255,0.93)",
                       borderBottom: "1px solid rgba(0,0,0,0.08)",
                     }}
@@ -148,13 +155,13 @@ export function Hero() {
                     </span>
                   </div>
 
-                  <div className="relative" style={{ height: card.height - 28 }}>
+                  <div className="relative" style={{ height: card.height - CHROME_H }}>
                     <Image
                       src={card.src}
                       alt={card.label}
                       fill
                       className="object-cover transition-all duration-500 group-hover:scale-[1.04] group-hover:blur-[2px]"
-                      sizes="460px"
+                      sizes="300px"
                     />
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
                       <span

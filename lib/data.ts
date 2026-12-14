@@ -55,6 +55,12 @@ export const heroStats: Stat[] = [
   { value: "98%", label: "Client Retention" },
 ]
 
+export const heroFloatMetrics: Stat[] = [
+  { value: "6.8×", label: "Avg. ROAS Lift" },
+  { value: "98%", label: "Client Retention" },
+  { value: "120+", label: "Brands Grown" },
+]
+
 export const aboutStats: Stat[] = [
   { value: "3+", label: "Years of Experience" },
   { value: "10+", label: "Specialists on Team" },

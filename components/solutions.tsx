@@ -129,8 +129,8 @@ export function Solutions() {
         </div>
       </div>
 
-      {/* Wave bottom */}
-      <WaveDivider fill="#04201c" className="relative z-10" />
+      {/* Wave bottom — fill is the next section's (ServicesOverview) light background */}
+      <WaveDivider fill="#f4f7f5" className="relative z-10" />
     </section>
   )
 }

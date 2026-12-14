@@ -3,7 +3,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowRight } from "lucide-react"
-import { partnerLogos } from "@/lib/data"
+import { partnerLogos, heroFloatMetrics } from "@/lib/data"
 
 const heroTrustedLogos = [
   partnerLogos[0],  // Yegna Trading
@@ -18,12 +18,6 @@ const heroDisplayStats = [
   { value: "3+", label: "Years of Experience" },
   { value: "10+", label: "Specialists on Team" },
   { value: "60+", label: "Industries Served" },
-]
-
-const floatMetrics = [
-  { value: "6.8×", label: "Avg. ROAS Lift" },
-  { value: "98%", label: "Client Retention" },
-  { value: "120+", label: "Brands Grown" },
 ]
 
 export function Hero() {
@@ -153,7 +147,7 @@ export function Hero() {
             </div>
 
             {/* Floating metric cards */}
-            {floatMetrics.map((m, i) => {
+            {heroFloatMetrics.map((m, i) => {
               const positions = [
                 "top-6 right-8",
                 "bottom-10 right-4",

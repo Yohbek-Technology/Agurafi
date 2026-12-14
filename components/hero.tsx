@@ -10,45 +10,40 @@ const heroChecks = [
   "End-to-End Delivery",
 ]
 
-const CARD_W = 300
-const CARD_H_TALL = 195
-const CARD_H_SHORT = 170
-const CHROME_H = 28
+const CHROME = 26
 
 const cards = [
   {
-    label: "Social Media",
-    src: "/images/services/social-media-management.jpeg",
-    top: 20, left: 0, width: CARD_W, height: CARD_H_TALL, z: 20,
-    rotate: "-1deg",
-  },
-  {
-    label: "Paid Ads",
-    src: "/images/services/paid-ads.jpeg",
-    top: 230, left: 0, width: CARD_W, height: CARD_H_SHORT, z: 15,
-    rotate: "0deg",
-  },
-  {
     label: "Branding",
     src: "/images/services/branding.jpeg",
-    top: 0, left: CARD_W - 40, width: CARD_W, height: CARD_H_TALL, z: 10,
-    rotate: "0deg",
+    top: 0, left: 160, width: 420, height: 200,
+    z: 10, rotate: "0deg",
+  },
+  {
+    label: "Social Media",
+    src: "/images/services/social-media-management.jpeg",
+    top: 50, left: 0, width: 260, height: 310,
+    z: 20, rotate: "-1deg",
   },
   {
     label: "Video Editing",
     src: "/images/services/video-editing.jpeg",
-    top: 210, left: CARD_W - 20, width: CARD_W, height: CARD_H_SHORT, z: 25,
-    rotate: "0deg",
+    top: 195, left: 220, width: 360, height: 185,
+    z: 25, rotate: "0deg",
+  },
+  {
+    label: "Paid Ads",
+    src: "/images/services/paid-ads.jpeg",
+    top: 365, left: 0, width: 310, height: 185,
+    z: 15, rotate: "0deg",
   },
   {
     label: "Web Development",
     src: "/images/services/web-dev.jpeg",
-    top: 390, left: CARD_W - 10, width: CARD_W, height: CARD_H_TALL, z: 35,
-    rotate: "1deg",
+    top: 385, left: 230, width: 440, height: 215,
+    z: 35, rotate: "1deg",
   },
 ]
-
-const CONTAINER_H = 620
 
 export function Hero() {
   return (
@@ -72,7 +67,7 @@ export function Hero() {
         />
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 pt-28 sm:pt-32 lg:pt-40 pb-20 lg:pb-28">
-          <div className="grid grid-cols-1 items-center lg:grid-cols-2 gap-10 lg:gap-8">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-[420px_1fr] gap-10 lg:gap-6">
 
             <div className="flex flex-col text-left">
               <h1
@@ -119,7 +114,7 @@ export function Hero() {
               </div>
             </div>
 
-            <div className="relative hidden lg:block" style={{ height: CONTAINER_H }}>
+            <div className="relative hidden lg:block overflow-visible" style={{ height: 610 }}>
               <div
                 className="absolute inset-0 pointer-events-none opacity-20 blur-3xl"
                 style={{ background: "radial-gradient(ellipse at 55% 50%, rgba(228,172,35,0.2), transparent 65%)" }}
@@ -128,7 +123,7 @@ export function Hero() {
               {cards.map((card) => (
                 <div
                   key={card.label}
-                  className="absolute overflow-hidden rounded-xl shadow-[0_16px_48px_rgba(0,0,0,0.65)] transition-all duration-500 hover:scale-[1.03] group"
+                  className="absolute overflow-hidden rounded-xl shadow-[0_20px_56px_rgba(0,0,0,0.7)] transition-all duration-500 hover:scale-[1.03] group"
                   style={{
                     top: card.top,
                     left: card.left,
@@ -136,32 +131,35 @@ export function Hero() {
                     height: card.height,
                     zIndex: card.z,
                     transform: `rotate(${card.rotate})`,
-                    border: "1px solid rgba(255,255,255,0.18)",
+                    border: "1px solid rgba(255,255,255,0.2)",
                   }}
                 >
                   <div
                     className="flex items-center gap-1.5 px-3 shrink-0"
                     style={{
-                      height: CHROME_H,
-                      background: "rgba(255,255,255,0.93)",
+                      height: CHROME,
+                      background: "rgba(255,255,255,0.95)",
                       borderBottom: "1px solid rgba(0,0,0,0.08)",
                     }}
                   >
                     <span className="size-[9px] rounded-full bg-[#ff5f57]" />
                     <span className="size-[9px] rounded-full bg-[#febc2e]" />
                     <span className="size-[9px] rounded-full bg-[#28c840]" />
-                    <span className="ml-2 text-[10px] font-semibold tracking-tight truncate" style={{ color: "#1a1a1a" }}>
+                    <span
+                      className="ml-2 text-[10px] font-semibold tracking-tight truncate"
+                      style={{ color: "#1a1a1a" }}
+                    >
                       {card.label}
                     </span>
                   </div>
 
-                  <div className="relative" style={{ height: card.height - CHROME_H }}>
+                  <div className="relative" style={{ height: card.height - CHROME }}>
                     <Image
                       src={card.src}
                       alt={card.label}
                       fill
                       className="object-cover transition-all duration-500 group-hover:scale-[1.04] group-hover:blur-[2px]"
-                      sizes="300px"
+                      sizes="460px"
                     />
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
                       <span
@@ -183,26 +181,26 @@ export function Hero() {
 
           </div>
         </div>
-      </section>
 
-      <div
-        aria-hidden="true"
-        className="hero-arc-divider pointer-events-none relative w-full overflow-hidden"
-        style={{ background: "#031814", lineHeight: 0, marginTop: "-1px" }}
-      >
-        <svg
-          viewBox="0 0 1440 90"
-          xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="none"
-          className="block w-full"
-          style={{ height: 90, display: "block" }}
+        <div
+          aria-hidden="true"
+          className="hero-arc-divider pointer-events-none absolute bottom-0 inset-x-0 z-20"
+          style={{ lineHeight: 0 }}
         >
-          <path
-            d="M0,0 C360,90 1080,90 1440,0 L1440,0 L0,0 Z"
-            fill="#04201c"
-          />
-        </svg>
-      </div>
+          <svg
+            viewBox="0 0 1440 80"
+            xmlns="http://www.w3.org/2000/svg"
+            preserveAspectRatio="none"
+            className="block w-full"
+            style={{ height: 80, display: "block" }}
+          >
+            <path
+              d="M0,80 C360,0 1080,0 1440,80 L1440,80 L0,80 Z"
+              fill="#031814"
+            />
+          </svg>
+        </div>
+      </section>
     </>
   )
 }

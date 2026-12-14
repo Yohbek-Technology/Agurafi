@@ -116,6 +116,36 @@ body {
   animation-play-state: paused;
 }
 
+/* ── Hero bottom curve divider — slow lift animation ── */
+@keyframes curve-rise {
+  0%   { transform: translateY(6px);  }
+  50%  { transform: translateY(0px);  }
+  100% { transform: translateY(6px);  }
+}
+
+.hero-curve-divider svg {
+  animation: curve-rise 7s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+/* ── Typewriter reveal (left → right) for card hover label ── */
+@keyframes typeReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to   { clip-path: inset(0 0% 0 0);   }
+}
+
+/* ── Curve divider breathing animation (legacy, kept for other sections) ── */
+@keyframes curve-breathe {
+  0%   { transform: scaleY(1)    scaleX(1);    }
+  50%  { transform: scaleY(1.08) scaleX(1.01); }
+  100% { transform: scaleY(1)    scaleX(1);    }
+}
+
+.curve-divider-animate svg {
+  animation: curve-breathe 6s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal {
     opacity: 1 !important;
@@ -128,6 +158,10 @@ body {
     transition-duration: 0.001ms !important;
   }
   .ticker-track {
+    animation: none !important;
+  }
+  .curve-divider-animate svg,
+  .hero-curve-divider svg {
     animation: none !important;
   }
 }

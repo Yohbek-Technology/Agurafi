@@ -11,58 +11,58 @@ const heroChecks = [
 ]
 
 /*
-  Yohbek card layout — exact positions matching the screenshot:
-  Card positions are absolute inside a 520×480 container.
+  Exact Yohbek card layout (measured from the screenshot):
 
-  Row 1 (top): one large card top-center-right, one tall card top-right
-  Row 2 (middle): two medium cards overlapping the row-1 cards
-  Row 3 (bottom): one large wide card at bottom-right, most forward
+  LEFT COLUMN — 2 tall cards, stacked + overlapping:
+    Card A (HealthConnect equiv)  — top-left,  behind
+    Card B (Awash Insurance equiv) — bottom-left, overlaps A from below
 
-  Each card has:
-  - Colored dot indicator (top-left: ⬤ ⬤ ⬤ or just the site-name label)
-  - Real screenshot image
-  - White/light-colored chrome top bar (like a browser or app window)
+  RIGHT COLUMN — 3 cards cascading down-right:
+    Card C (CBHI Platform equiv)   — top-right, behind right column
+    Card D (Feta|P Insurance equiv) — mid-right, overlaps C from below-left
+    Card E (Kenema Pharmacy equiv) — bottom-right, LARGEST, most forward (z-top)
+
+  Container is 580px wide × 520px tall.
+  Cards use white chrome bar (macOS traffic lights + label) exactly as Yohbek.
 */
 const cards = [
+  // ── LEFT COLUMN ──
   {
-    // top-left cluster — behind, tall mobile-style card
     label: "Social Media",
     src: "/images/services/social-media-management.jpeg",
-    style: { top: 60, left: 0, width: 210, height: 260, zIndex: 10 },
+    // tall card, top-left
+    top: 50, left: 0, width: 240, height: 280, z: 20,
     rotate: "-1deg",
-    dotColor: "#e4ac23",
   },
   {
-    // top-right large card — CBHI Platform equivalent (biggest top card)
     label: "Paid Ads",
     src: "/images/services/paid-ads.jpeg",
-    style: { top: 0, left: 170, width: 340, height: 210, zIndex: 20 },
+    // lower card, left, partially behind Card E
+    top: 280, left: 0, width: 240, height: 230, z: 15,
     rotate: "0deg",
-    dotColor: "#e4ac23",
   },
+
+  // ── RIGHT COLUMN ──
   {
-    // middle-left, overlaps top-left card — Feta|P Insurance equivalent
     label: "Branding",
     src: "/images/services/branding.jpeg",
-    style: { top: 160, left: 60, width: 260, height: 160, zIndex: 30 },
+    // top-right, behind everything
+    top: 0, left: 220, width: 350, height: 220, z: 10,
     rotate: "0deg",
-    dotColor: "#f5c94a",
   },
   {
-    // middle-right, overlaps top-right — Awash Insurance equivalent
     label: "Video Editing",
     src: "/images/services/video-editing.jpeg",
-    style: { top: 220, left: 180, width: 280, height: 170, zIndex: 25 },
+    // middle-right, overlaps card C from below
+    top: 180, left: 200, width: 330, height: 200, z: 25,
     rotate: "0deg",
-    dotColor: "#e4ac23",
   },
   {
-    // bottom-right, largest, most forward — Kenema Pharmacy equivalent
     label: "Web Development",
     src: "/images/services/web-dev.jpeg",
-    style: { top: 300, left: 220, width: 330, height: 185, zIndex: 40 },
-    rotate: "0deg",
-    dotColor: "#f5c94a",
+    // bottom-right, LARGEST, most forward
+    top: 310, left: 230, width: 360, height: 215, z: 35,
+    rotate: "1deg",
   },
 ]
 
@@ -91,14 +91,14 @@ export function Hero() {
           style={{ background: "radial-gradient(circle, #e4ac23, transparent 60%)" }}
         />
 
-        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-40 pb-20 sm:pb-24 lg:pb-28">
-          <div className="grid grid-cols-1 items-center lg:grid-cols-[420px_1fr] gap-8 lg:gap-4">
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 lg:pt-40 pb-24 lg:pb-32">
+          <div className="grid grid-cols-1 items-center lg:grid-cols-[400px_1fr] gap-8 lg:gap-6">
 
-            {/* ── LEFT ── */}
+            {/* ── LEFT: headline + text + CTAs ── */}
             <div className="flex flex-col text-left">
               <h1
-                className="font-heading font-extrabold tracking-[-0.03em] leading-[1.08] text-foreground whitespace-nowrap"
-                style={{ fontSize: "clamp(32px, 3.4vw, 48px)" }}
+                className="font-heading font-extrabold tracking-[-0.03em] leading-[1.1] text-foreground"
+                style={{ fontSize: "clamp(30px, 3.2vw, 46px)" }}
               >
                 We Build{" "}
                 <span className="text-gradient-gold">Digital Solutions</span>
@@ -110,11 +110,10 @@ export function Hero() {
 
               <p className="mt-4 text-sm text-muted leading-relaxed max-w-[320px]">
                 We build innovative platforms that connect businesses, customers, and
-                partners, making complex digital workflows feel practical, modern, and
+                partners, making complex digital marketing feel practical, modern, and
                 effortless.
               </p>
 
-              {/* CTAs */}
               <div className="mt-7 flex flex-wrap items-center gap-3">
                 <Link
                   href="/services"
@@ -131,8 +130,7 @@ export function Hero() {
                 </Link>
               </div>
 
-              {/* Inline checkmarks */}
-              <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
                 {heroChecks.map((c) => (
                   <span key={c} className="flex items-center gap-1.5 text-xs text-muted font-medium">
                     <Check className="size-3 shrink-0 text-primary" />
@@ -142,56 +140,65 @@ export function Hero() {
               </div>
             </div>
 
-            {/* ── RIGHT — Yohbek exact card cascade ── */}
-            <div className="relative hidden lg:block" style={{ height: 500 }}>
-              {/* Soft glow behind stack */}
+            {/* ── RIGHT: exact Yohbek card layout ── */}
+            <div className="relative hidden lg:block" style={{ height: 540 }}>
+              {/* Soft ambient glow */}
               <div
-                className="absolute inset-0 pointer-events-none opacity-25 blur-3xl"
+                className="absolute inset-0 pointer-events-none opacity-20 blur-3xl"
                 style={{
                   background:
-                    "radial-gradient(ellipse at 60% 45%, rgba(228,172,35,0.2), transparent 65%)",
+                    "radial-gradient(ellipse at 55% 50%, rgba(228,172,35,0.2), transparent 65%)",
                 }}
               />
 
               {cards.map((card) => (
                 <div
                   key={card.label}
-                  className="absolute overflow-hidden rounded-xl border border-white/20 shadow-[0_12px_40px_rgba(0,0,0,0.6)] transition-all duration-500 hover:scale-[1.03] hover:shadow-[0_20px_60px_rgba(0,0,0,0.7)] group"
+                  className="absolute overflow-hidden rounded-xl shadow-[0_16px_48px_rgba(0,0,0,0.65)] transition-all duration-500 hover:scale-[1.03] group"
                   style={{
-                    top: card.style.top,
-                    left: card.style.left,
-                    width: card.style.width,
-                    height: card.style.height,
-                    zIndex: card.style.zIndex,
+                    top: card.top,
+                    left: card.left,
+                    width: card.width,
+                    height: card.height,
+                    zIndex: card.z,
                     transform: `rotate(${card.rotate})`,
+                    border: "1px solid rgba(255,255,255,0.18)",
                   }}
                 >
-                  {/* Browser-style top chrome bar */}
+                  {/* White chrome top bar — exactly Yohbek */}
                   <div
-                    className="flex items-center gap-1.5 px-3 py-[7px] shrink-0"
-                    style={{ background: "rgba(255,255,255,0.92)" }}
+                    className="flex items-center gap-1.5 px-3 shrink-0"
+                    style={{
+                      height: 28,
+                      background: "rgba(255,255,255,0.93)",
+                      borderBottom: "1px solid rgba(0,0,0,0.08)",
+                    }}
                   >
                     <span className="size-[9px] rounded-full bg-[#ff5f57]" />
                     <span className="size-[9px] rounded-full bg-[#febc2e]" />
                     <span className="size-[9px] rounded-full bg-[#28c840]" />
                     <span
-                      className="ml-2 text-[10px] font-semibold"
+                      className="ml-2 text-[10px] font-semibold tracking-tight truncate"
                       style={{ color: "#1a1a1a" }}
                     >
                       {card.label}
                     </span>
                   </div>
 
-                  {/* Screenshot */}
-                  <div className="relative flex-1" style={{ height: card.style.height - 28 }}>
+                  {/* Screenshot image */}
+                  <div
+                    className="relative"
+                    style={{ height: card.height - 28 }}
+                  >
                     <Image
                       src={card.src}
                       alt={card.label}
                       fill
-                      className="object-cover transition-all duration-500 group-hover:scale-105 group-hover:blur-[2px]"
-                      sizes="340px"
+                      className="object-cover transition-all duration-500 group-hover:scale-[1.04] group-hover:blur-[2px]"
+                      sizes="400px"
                     />
-                    {/* Hover typewriter overlay */}
+
+                    {/* Hover typewriter label */}
                     <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
                       <span
                         className="text-xs font-bold text-white px-3 py-1.5 rounded-full whitespace-nowrap"
@@ -216,17 +223,15 @@ export function Hero() {
 
       {/*
         ══════════════════════════════════════════════
-        YOHBEK-EXACT BOTTOM DIVIDER
+        YOHBEK EXACT BOTTOM DIVIDER
         ══════════════════════════════════════════════
-        Yohbek: the page background (dark navy) is visible at the
-        bottom-left and bottom-right corners, and the NEXT section's
-        color (white/light in Yohbek, dark-green here) rises up as a
-        large smooth elliptical arc from both sides meeting at the center.
-
-        The SVG container sits against the NEXT section's background.
-        Inside, we draw the HERO's dark color as a shape that covers the
-        left and right edges, leaving the center open — so the next
-        section shows through the center arc.
+        The dark hero background stays at left + right edges.
+        The next section color (#031814) rises up as a large smooth
+        single elliptical arc from both bottom corners, peaking at center.
+        
+        SVG sits on the NEXT section's bg (#031814).
+        Path fills the hero color (#04201c) as two "wings" on the sides —
+        leaving the center open where the next section shows through.
       */}
       <div
         aria-hidden="true"
@@ -240,13 +245,6 @@ export function Hero() {
           className="block w-full"
           style={{ height: 90, display: "block" }}
         >
-          {/*
-            Path: starts top-left (0,0), goes to top-right (1440,0),
-            then curves DOWN to bottom-center (720,90) via a smooth cubic,
-            then back up to top-left — filling the left+right "wings" with
-            the hero colour. The center valley is the next section colour (#031814)
-            already set as the div background.
-          */}
           <path
             d="M0,0 C360,90 1080,90 1440,0 L1440,0 L0,0 Z"
             fill="#04201c"

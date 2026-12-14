@@ -10,38 +10,39 @@ const heroChecks = [
   "End-to-End Delivery",
 ]
 
-const W = 360
+const W = 370
+const H = 210
 const CHROME = 26
 
 const cards = [
   {
     label: "Branding",
     src: "/images/services/branding.jpeg",
-    top: 0, left: 180, width: W, height: 190,
+    top: 20, left: 220, width: W, height: H,
     z: 10, rotate: "0deg",
   },
   {
     label: "Social Media",
     src: "/images/services/social-media-management.jpeg",
-    top: 40, left: -20, width: W, height: 290,
+    top: 60, left: 10, width: W, height: H + 100,
     z: 20, rotate: "-1deg",
   },
   {
     label: "Video Editing",
     src: "/images/services/video-editing.jpeg",
-    top: 190, left: 160, width: W, height: 190,
+    top: 220, left: 200, width: W, height: H,
     z: 25, rotate: "0deg",
   },
   {
     label: "Paid Ads",
     src: "/images/services/paid-ads.jpeg",
-    top: 345, left: -10, width: W, height: 190,
+    top: 350, left: 10, width: W, height: H,
     z: 15, rotate: "0deg",
   },
   {
     label: "Web Development",
     src: "/images/services/web-dev.jpeg",
-    top: 370, left: 185, width: W, height: 215,
+    top: 380, left: 215, width: W, height: H + 20,
     z: 35, rotate: "1deg",
   },
 ]
@@ -50,7 +51,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative"
+      className="relative overflow-hidden"
       style={{ background: "linear-gradient(170deg, #062622 0%, #04201c 50%, #031814 100%)" }}
     >
       <div
@@ -66,13 +67,13 @@ export function Hero() {
         style={{ background: "radial-gradient(circle, #e4ac23, transparent 60%)" }}
       />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 pt-28 sm:pt-32 lg:pt-40 pb-36 lg:pb-48">
-        <div className="grid grid-cols-1 items-start lg:grid-cols-2 gap-10 lg:gap-4">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-8 lg:px-12 pt-28 sm:pt-32 lg:pt-40 pb-40 lg:pb-52">
+        <div className="grid grid-cols-1 items-start lg:grid-cols-[440px_1fr] gap-10 lg:gap-6">
 
-          <div className="flex flex-col text-left justify-center min-h-[500px]">
+          <div className="flex flex-col text-left justify-center" style={{ minHeight: 500 }}>
             <h1
               className="font-heading font-extrabold tracking-[-0.03em] leading-[1.1] text-foreground"
-              style={{ fontSize: "clamp(32px, 3.6vw, 50px)" }}
+              style={{ fontSize: "clamp(32px, 3.4vw, 48px)" }}
             >
               We Build{" "}
               <span className="text-gradient-gold">Digital Solutions</span>
@@ -82,7 +83,7 @@ export function Hero() {
               Forward.
             </h1>
 
-            <p className="mt-4 text-sm text-muted leading-relaxed max-w-[340px]">
+            <p className="mt-5 text-sm text-muted leading-relaxed" style={{ maxWidth: 350 }}>
               We build innovative platforms that connect businesses, customers, and
               partners, making complex digital marketing feel practical, modern, and
               effortless.
@@ -116,7 +117,7 @@ export function Hero() {
 
           <div
             className="relative hidden lg:block"
-            style={{ height: 600, overflow: "visible" }}
+            style={{ height: 640, overflow: "visible" }}
           >
             <div
               className="absolute inset-0 pointer-events-none opacity-20 blur-3xl"
@@ -153,13 +154,13 @@ export function Hero() {
                   </span>
                 </div>
 
-                <div className="relative" style={{ height: card.height - CHROME }}>
+                <div className="relative w-full" style={{ height: card.height - CHROME }}>
                   <Image
                     src={card.src}
                     alt={card.label}
                     fill
                     className="object-cover transition-all duration-500 group-hover:scale-[1.04] group-hover:blur-[2px]"
-                    sizes="380px"
+                    sizes="400px"
                   />
                   <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
                     <span
@@ -188,13 +189,13 @@ export function Hero() {
         style={{ lineHeight: 0 }}
       >
         <svg
-          viewBox="0 0 1440 110"
+          viewBox="0 0 1440 120"
           xmlns="http://www.w3.org/2000/svg"
           preserveAspectRatio="none"
-          style={{ display: "block", width: "100%", height: 110 }}
+          style={{ display: "block", width: "100%", height: 120 }}
         >
           <path
-            d="M0,110 C480,0 960,0 1440,110 L1440,110 L0,110 Z"
+            d="M0,120 C480,10 960,10 1440,120 L1440,120 L0,120 Z"
             fill="#031814"
           />
         </svg>

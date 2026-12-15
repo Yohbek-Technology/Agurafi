@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
-import { Mail, Phone, MapPin } from "lucide-react"
-import { FaInstagram, FaTiktok } from "react-icons/fa6"
+import { Mail, Phone, MapPin, Clock, CheckCircle2 } from "lucide-react"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/footer"
 import { Reveal } from "@/components/reveal"
@@ -15,7 +14,7 @@ export const metadata: Metadata = {
 
 const officeAddress = "Bole Olympia, Addis Ababa, Ethiopia"
 const officeMapUrl =
-  "https://www.openstreetmap.org/export/embed.html?bbox=38.769%2C8.995%2C38.775%2C9.001&layer=mapnik"
+  "https://maps.google.com/maps?q=Bole+Olympia%2C+Addis+Ababa%2C+Ethiopia&t=&z=15&ie=UTF8&iwloc=&output=embed"
 
 const contactChannels = [
   {
@@ -102,27 +101,25 @@ export default function ContactPage() {
                     ))}
                   </div>
 
-                  <div className="mt-6 border-t border-white/10 pt-5">
-                    <h3 className="font-heading text-sm font-bold text-foreground">Follow our social media</h3>
-                    <div className="mt-3 flex items-center gap-2.5">
-                      <a
-                        href="https://www.instagram.com/agurafi_digitalmarketing?igsh=anh5ZHY4ZGxiMmpt&igsi=anh5ZHY4ZGxiMmpt"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="Instagram"
-                        className="flex size-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-foreground transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                      >
-                        <FaInstagram aria-hidden="true" className="size-4" />
-                      </a>
-                      <a
-                        href="https://www.tiktok.com/@agurafidigitalmarketing?_r=1&_t=ZS-98vgRwyQPXs"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="TikTok"
-                        className="flex size-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-foreground transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
-                      >
-                        <FaTiktok aria-hidden="true" className="size-4" />
-                      </a>
+                  <div className="mt-6 border-t border-white/10 pt-5 space-y-3">
+                    <h3 className="font-heading text-sm font-bold text-foreground">Working hours &amp; response</h3>
+                    <div className="flex items-start gap-3">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-primary">
+                        <Clock aria-hidden="true" className="size-4" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold text-foreground">Monday – Saturday</p>
+                        <p className="text-xs text-muted">9:00 AM – 6:00 PM EAT</p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <span className="flex size-9 shrink-0 items-center justify-center rounded-full border border-white/10 bg-white/[0.04] text-primary">
+                        <CheckCircle2 aria-hidden="true" className="size-4" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-semibold text-foreground">24-Hour Response</p>
+                        <p className="text-xs text-muted">Tailored roadmap &amp; clear scope within one business day.</p>
+                      </div>
                     </div>
                   </div>
                 </Reveal>
@@ -151,7 +148,7 @@ export default function ContactPage() {
               src={officeMapUrl}
               width="100%"
               height="100%"
-              style={{ border: 0 }}
+              style={{ border: 0, filter: "contrast(1.05) saturate(1.1)" }}
               allowFullScreen={false}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"

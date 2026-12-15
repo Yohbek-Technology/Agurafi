@@ -113,7 +113,7 @@ export function Hero() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-4 sm:px-6 lg:grid-cols-[0.88fr_1.12fr] lg:gap-8 lg:px-4">
         <div className="relative z-20 max-w-[580px] py-5 lg:py-0">
-          <h1 className="font-heading text-[clamp(2rem,2.5vw,3rem)] font-extrabold leading-[1.08] tracking-[-0.045em] text-foreground">
+          <h1 className="font-heading text-[clamp(2.25rem,3.1vw,3.45rem)] font-extrabold leading-[1.08] tracking-[-0.045em] text-foreground">
             We Build{" "}
             <span className="relative inline-block whitespace-normal text-gradient-gold sm:whitespace-nowrap">
               Digital Solutions

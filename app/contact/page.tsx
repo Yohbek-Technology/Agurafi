@@ -14,7 +14,8 @@ export const metadata: Metadata = {
 }
 
 const officeAddress = "Bole Olympia, Addis Ababa, Ethiopia"
-const officeMapUrl = `https://www.google.com/maps?q=${encodeURIComponent(officeAddress)}&z=18&output=embed`
+const officeMapUrl =
+  "https://www.openstreetmap.org/export/embed.html?bbox=38.769%2C8.995%2C38.775%2C9.001&layer=mapnik"
 
 const contactChannels = [
   {
